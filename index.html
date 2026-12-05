@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transparansi Dana Lingkungan RT 004 / RW 005</title>
+<style>
+  :root {
+    --forest: #15803d;
+    --forest-dark: #14532d;
+    --forest-soft: #f0fdf4;
+    --terracotta: #ea580c;
+    --terracotta-dark: #c2410c;
+    --terracotta-soft: #fff7ed;
+    --amber: #ca8a04;
+    --amber-soft: #fefce8;
+    --crimson: #dc2626;
+    --crimson-soft: #fef2f2;
+    --sky: #2563eb;
+    --sky-soft: #eff6ff;
+    --bg: #fefce8;
+    --surface: #ffffff;
+    --surface-alt: #fafaf9;
+    --border: #fde68a;
+    --border-soft: #e7e5e4;
+    --text: #1c1917;
+    --muted: #57534e;
+    --radius: 12px;
+    --shadow: 0 4px 16px -2px rgba(234, 88, 12, 0.08), 0 2px 6px -1px rgba(21, 128, 61, 0.06);
+    --ceklis-row-height: 24px;
+    --laporan-row-height: 24px;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* === TOPBAR & NAVIGATION === */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: linear-gradient(120deg, #15803d 0%, #ea580c 55%, #eab308 100%);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(28, 25, 23, 0.16);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,0.45);
+    display: grid; place-items: center;
+    color: var(--forest);
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: rgba(255,255,255,0.92); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .readonly-badge {
+    background: rgba(20, 83, 45, 0.88);
+    color: #dcfce7;
+    border: 1px solid rgba(187, 247, 208, 0.45);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.95);
+    color: #14532d;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .sync-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #16a34a;
+    display: inline-block;
+  }
+  .sync-dot.offline { background: #dc2626; }
+  .sync-dot.pending { background: #eab308; }
+  .sync-dot.syncing { background: #2563eb; animation: pulseDot 0.9s infinite alternate; }
+  @keyframes pulseDot { from { opacity: 0.4; } to { opacity: 1; } }
+
+  button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  .btn-primary { background: var(--terracotta); color: #fff; }
+  .btn-primary:hover { background: var(--terracotta-dark); }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: var(--forest); }
+  .btn-sky { background: var(--sky); color: #fff; }
+  .btn-sky:hover { background: #1d4ed8; }
+  .btn-warning { background: #eab308; color: #1c1917; }
+  .btn-outline { background: var(--surface); color: var(--text); border: 1px solid #d6d3d1; }
+  .btn-outline:hover { background: #f5f5f4; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
+
+  .nav-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    background: #fef9c3;
+    color: #1c1917;
+    border-radius: 8px;
+    padding: 8px 15px;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .nav-tab:hover { background: #fed7aa; }
+  .nav-tab.active {
+    background: var(--terracotta);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+  }
+
+  /* === LAYOUT & CARDS === */
+  .container { max-width: 1540px; margin: 0 auto; padding: 18px; }
+  .view { display: none; animation: fadeIn 0.18s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+  .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--forest);
+  }
+  .kpi-card.orange { border-left-color: var(--terracotta); }
+  .kpi-card.emerald { border-left-color: #16a34a; }
+  .kpi-card.amber { border-left-color: #d97706; }
+  .kpi-card.crimson { border-left-color: var(--crimson); }
+  .kpi-card.sky { border-left-color: var(--sky); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-value { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--text); }
+  .kpi-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: #fafaf9;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  input, select {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+  }
+  input[type="range"] { padding: 0; accent-color: var(--terracotta); cursor: pointer; }
+
+  /* === TABLES & STICKY COLUMNS === */
+  .table-scroll {
+    overflow: auto;
+    max-height: 70vh;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+  }
+  table.data-table th, table.data-table td {
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table.data-table th {
+    background: #fef9c3;
+    color: #1c1917;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    white-space: nowrap;
+  }
+  table.data-table th.th-orange { background: var(--terracotta); color: #fff; }
+  table.data-table th.th-green { background: var(--forest); color: #fff; }
+  table.data-table th.th-amber { background: #eab308; color: #1c1917; }
+  table.data-table th.th-slate { background: #64748b; color: #fff; }
+  table.data-table td.left, table.data-table th.left { text-align: left; }
+  table.data-table td.right, table.data-table th.right { text-align: right; }
+
+  .sticky-no { position: sticky; left: 0; background: #fff !important; z-index: 2; min-width: 42px; width: 42px; }
+  .sticky-nama { position: sticky; left: 42px; background: #fff !important; z-index: 2; min-width: 185px; box-shadow: 2px 0 5px rgba(15,23,42,0.06); }
+  thead .sticky-no, thead .sticky-nama { z-index: 5; background: #fde68a !important; color: #1c1917 !important; }
+
+  /* === BADGES / PILLS === */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-aktif { background: var(--forest-soft); color: var(--forest); border: 1px solid #bbf7d0; }
+  .pill-nonaktif { background: #f5f5f4; color: #57534e; border: 1px solid #d6d3d1; }
+  .pill-baru { background: var(--amber-soft); color: #a16207; border: 1px solid #fde047; }
+  .pill-pindah { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
+  .pill-bebas { background: var(--sky-soft); color: var(--sky); border: 1px solid #bfdbfe; }
+
+  /* === CEKLIS === */
+  #tabelCeklis tbody tr { height: var(--ceklis-row-height); }
+  #tabelCeklis tbody td { height: var(--ceklis-row-height); padding: 1px 6px; line-height: 1.1; }
+  .cek-cell { min-width: 34px; padding: 0 !important; text-align: center !important; vertical-align: middle !important; }
+  .cek-paid { background-color: #ffffff !important; color: #15803d !important; font-weight: 800 !important; font-size: 13px !important; }
+  .cek-holiday { background-color: #ffffff !important; }
+  .cek-green-new { background-color: #4ade80 !important; }
+  .cek-red { background-color: #ef4444 !important; color: #ffffff !important; font-weight: 800 !important; font-size: 9.5px !important; letter-spacing: -0.3px; }
+  .cek-blue { background-color: #3b82f6 !important; }
+  .cek-future { background-color: #f1f5f9 !important; color: #94a3b8 !important; }
+
+  .ceklis-print-header { display: none; }
+  .legend-strip {
+    display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 14px;
+    background: #fafaf9; border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 14px; font-size: 12px; align-items: center;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .swatch { width: 18px; height: 18px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+
+  /* === CHART BAR === */
+  .chart-wrap { border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px; background: #fff; overflow-x: auto; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+
+  /* === LAPORAN KAS LINGKUNGAN === */
+  .laporan-paper {
+    background: #ffffff; max-width: 980px; margin: 0 auto; padding: 24px 28px;
+    border: 1px solid #cbd5e1; border-radius: 8px; color: #000000;
+    font-family: Arial, Helvetica, sans-serif; box-shadow: var(--shadow);
+  }
+  .kas-doc-title { text-align: center; margin-bottom: 12px; line-height: 1.35; }
+  .kas-doc-title h2, .kas-doc-title h3 { margin: 0; font-size: 13.5px; font-weight: 700; text-transform: uppercase; color: #000; }
+  .kas-doc-title h3 { margin-top: 1px; }
+
+  table.uang-kas-tbl { width: 100%; border-collapse: collapse; font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; color: #000000; }
+  table.uang-kas-tbl tbody tr { height: var(--laporan-row-height); }
+  table.uang-kas-tbl th, table.uang-kas-tbl td { border: 1px solid #000000; padding: 2px 6px; vertical-align: middle; }
+  table.uang-kas-tbl tbody td { height: var(--laporan-row-height); }
+  table.uang-kas-tbl th { background-color: #92d050; color: #000000; font-weight: 700; text-align: center; text-transform: uppercase; padding: 5px 6px; }
+  table.uang-kas-tbl tr.kas-total-row td { background-color: #92d050; font-weight: 700; color: #000000; }
+  .rp-cell { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; white-space: nowrap; }
+  .rp-sym { text-align: left; }
+  .rp-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; text-align: center; font-size: 11.5px; page-break-inside: avoid; }
+  .ttd-space { height: 54px; }
+  .ttd-nama { font-weight: 700; text-decoration: underline; }
+
+  /* === MODAL & TOAST === */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.58); z-index: 150; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; max-width: 580px; width: 100%; padding: 20px 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.28); }
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 120; background: #1c1917; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.25); opacity: 0; transform: translateY(10px); transition: all 0.2s ease; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* === PRINT STYLES === */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    html, body { background: #ffffff !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+    .topbar, .nav-strip, .no-print, .toast { display: none !important; }
+    .container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; width: 100% !important; }
+    .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: #ffffff !important; }
+    .table-scroll { overflow: visible !important; max-height: none !important; height: auto !important; border: none !important; width: 100% !important; }
+    .sticky-no, .sticky-nama { position: static !important; left: auto !important; box-shadow: none !important; width: auto !important; min-width: 0 !important; }
+    .view { display: none !important; }
+    .view.active { display: block !important; }
+
+    #view-ceklis.active .ceklis-print-header, body.print-mode-ceklis .ceklis-print-header {
+      display: block !important; text-align: center !important; margin: 0 0 8px 0 !important; padding: 2px 0 4px 0 !important;
+      color: #000000 !important; background: #ffffff !important; line-height: 1.3 !important; page-break-after: avoid !important;
+    }
+    body.print-mode-ceklis .ceklis-title-1 { display: block !important; font-size: 11pt !important; font-weight: 800 !important; text-transform: uppercase !important; }
+    body.print-mode-ceklis .ceklis-title-2 { display: block !important; font-size: 9pt !important; font-weight: 700 !important; text-transform: uppercase !important; margin-top: 2px !important; }
+    body.print-mode-ceklis #tabelCeklis { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: 7pt !important; }
+    body.print-mode-ceklis #tabelCeklis thead { display: table-header-group !important; }
+    body.print-mode-ceklis #tabelCeklis tr { page-break-inside: avoid !important; }
+    body.print-mode-ceklis #tabelCeklis th, body.print-mode-ceklis #tabelCeklis td { border: 1px solid #475569 !important; }
+    body.print-mode-ceklis #tabelCeklis th { position: static !important; padding: 2px 1px !important; font-size: 6.2pt !important; white-space: nowrap !important; }
+    body.print-mode-ceklis #tabelCeklis th.th-orange { background-color: #ea580c !important; color: #ffffff !important; }
+    body.print-mode-ceklis #tabelCeklis th.th-green { background-color: #15803d !important; color: #ffffff !important; }
+    body.print-mode-ceklis #tabelCeklis th.th-amber { background-color: #eab308 !important; color: #1c1917 !important; }
+    body.print-mode-ceklis #tabelCeklis th.th-slate { background-color: #64748b !important; color: #ffffff !important; }
+    body.print-mode-ceklis #tabelCeklis th.col-no { width: 22px !important; }
+    body.print-mode-ceklis #tabelCeklis th.col-nama { width: 132px !important; text-align: left !important; padding-left: 4px !important; }
+    body.print-mode-ceklis #tabelCeklis th.col-total { width: 38px !important; }
+    body.print-mode-ceklis #tabelCeklis tbody td { padding: 0 3px !important; font-size: 6.8pt !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    body.print-mode-ceklis #tabelCeklis tbody td.sticky-nama { text-align: left !important; }
+    body.print-mode-ceklis #tabelCeklis tbody td.cek-cell { padding: 0 !important; font-size: 8pt !important; }
+    body.print-mode-ceklis #tabelCeklis tbody td.cek-red { font-size: 6pt !important; }
+
+    .laporan-paper { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+    table.uang-kas-tbl th, table.uang-kas-tbl td { border: 1px solid #000000 !important; padding: 1.5px 5px !important; font-size: 9pt !important; }
+    table.uang-kas-tbl th, table.uang-kas-tbl tr.kas-total-row td { background-color: #92d050 !important; }
+  }
+</style>
+<style id="dynamicPageOrientationStyle">@page { margin: 6mm; }</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">DL</div>
+    <div>
+      <h1>Transparansi Dana Lingkungan RT 004 / RW 005</h1>
+      <p>Kel. Cimpaeun, Kec. Tapos, Kota Depok • Tarif Iuran Rp25.000 / Bulan</p>
+    </div>
+  </div>
+  <div class="top-actions no-print">
+    <span class="readonly-badge" title="Halaman publik khusus melihat laporan & status iuran warga">👁️ Mode Lihat (Read-Only)</span>
+    <span class="sync-pill" id="syncStatusPill">
+      <span class="sync-dot" id="syncStatusDot"></span>
+      <span id="syncStatusText">Data Terbaru Dimuat</span>
+    </span>
+    <button class="btn-sky btn-sm" onclick="pullFromGoogleSheets(false)" title="Ambil pembaruan terbaru dari Google Sheets">🔄 Perbarui Data</button>
+  </div>
+</header>
+
+<nav class="nav-strip no-print">
+  <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dasboard</button>
+  <button class="nav-tab" data-tab="warga" onclick="switchTab('warga')">👥 Data Warga</button>
+  <button class="nav-tab" data-tab="ceklis" onclick="switchTab('ceklis')">✅ Ceklis Iuran</button>
+  <button class="nav-tab" data-tab="laporan" onclick="switchTab('laporan')">📒 Laporan Kas Lingkungan</button>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== 1. DASBOARD ==================== -->
+  <section id="view-dashboard" class="view active">
+    <div class="grid-5">
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Warga Aktif Dana Lingkungan</div>
+        <div class="kpi-value" id="kpiWargaAktif">0</div>
+        <div class="kpi-note" id="kpiWargaNote">dari 0 total warga terdaftar</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Total Pemasukan Uang Kas</div>
+        <div class="kpi-value" id="kpiTotalMasuk">Rp0</div>
+        <div class="kpi-note">Sesuai pembukuan uang kas</div>
+      </div>
+      <div class="kpi-card crimson">
+        <div class="kpi-label">Total Pengeluaran Uang Kas</div>
+        <div class="kpi-value" id="kpiTotalKeluar">Rp0</div>
+        <div class="kpi-note">Sesuai pembukuan uang kas</div>
+      </div>
+      <div class="kpi-card sky">
+        <div class="kpi-label">Total Saldo Akhir Kas</div>
+        <div class="kpi-value" id="kpiSaldoAkhir">Rp0</div>
+        <div class="kpi-note">Pemasukan dikurangi pengeluaran</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Total Iuran Terkumpul (Nov24–Feb27)</div>
+        <div class="kpi-value" id="kpiTotalIuranWarga">Rp0</div>
+        <div class="kpi-note" id="kpiIuranBulanIni">Cut-off aktif: Okt26</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Grafik Pemasukan &amp; Pengeluaran Perbulan</h2>
+          <p class="card-sub">Perbandingan pemasukan (iuran warga / kas masuk) dan pengeluaran uang kas per bulan</p>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="chartIncomeSourceSelect" onchange="renderDashboard()" style="width:auto;">
+            <option value="iuran">Pemasukan: Rekap Iuran Warga</option>
+            <option value="kas">Pemasukan: Pembukuan Uang Kas</option>
+          </select>
+          <select id="chartRangeSelect" onchange="renderDashboard()" style="width:auto;">
+            <option value="all">Semua (Nov24–Feb27)</option>
+            <option value="2026">Tahun 2026–2027</option>
+            <option value="2025">Tahun 2025</option>
+            <option value="2024">Nov–Des 2024</option>
+          </select>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span style="display:inline-flex; align-items:center; gap:6px; color:#15803d;">
+          <span style="width:14px; height:14px; border-radius:3px; background:#15803d; display:inline-block;"></span>
+          Pemasukan Perbulan
+        </span>
+        <span style="display:inline-flex; align-items:center; gap:6px; color:#dc2626;">
+          <span style="width:14px; height:14px; border-radius:3px; background:#dc2626; display:inline-block;"></span>
+          Pengeluaran Perbulan
+        </span>
+      </div>
+      <div class="chart-wrap" id="barChartIuranContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. DATA WARGA (READ-ONLY) ==================== -->
+  <section id="view-warga" class="view">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Daftar Warga Lingkungan RT 004 / RW 005</h2>
+          <p class="card-sub">Informasi status kependudukan warga (Aktif, Baru, Bebas Iuran, maupun Pindah / Tidak Aktif)</p>
+        </div>
+        <div class="filter-bar no-print" style="margin:0; padding:6px 10px;">
+          <input type="text" id="filterWargaSearch" placeholder="Cari nama warga..." oninput="renderWargaTab()" style="width:180px;">
+          <select id="filterWargaStatus" onchange="renderWargaTab()">
+            <option value="ALL">Semua Status</option>
+            <option value="Aktif" selected>Aktif</option>
+            <option value="Tidak Aktif">Tidak Aktif</option>
+          </select>
+          <select id="filterWargaKet" onchange="renderWargaTab()">
+            <option value="ALL">Semua Keterangan</option>
+            <option value="Baru">Baru</option>
+            <option value="Tetap">Tetap</option>
+            <option value="Bebas Iuran">Bebas Iuran</option>
+            <option value="Pindah">Pindah</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="th-orange" style="width:48px;">No</th>
+              <th class="th-orange">No. Rumah</th>
+              <th class="th-orange left">Nama Warga</th>
+              <th class="th-orange">Keterangan</th>
+              <th class="th-orange">Tanggal Masuk</th>
+              <th class="th-orange">Status Pindah</th>
+              <th class="th-orange">Tanggal Pindah</th>
+              <th class="th-orange">Status Aktif</th>
+              <th class="th-orange left">Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="daftarWargaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CEKLIS IURAN (READ-ONLY) ==================== -->
+  <section id="view-ceklis" class="view">
+    <div class="card">
+      <div class="card-header no-print">
+        <div>
+          <h2 class="card-title">Tabel Ceklis Iuran Warga Aktif (Periode Nov24 – Feb27)</h2>
+          <p class="card-sub">Batas Bulan Berjalan (Cut-off): <strong id="ceklisCutoffBadge">Okt26</strong> • Tarif Rp25.000/bulan</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="text" id="filterCeklisNama" placeholder="Cari nama warga..." oninput="renderCeklisTab()" style="width:170px;">
+          <div style="display:flex; align-items:center; gap:8px; background:#fefce8; border:1px solid #fde68a; padding:6px 12px; border-radius:8px;">
+            <label for="ceklisRowHeightSlider" style="font-size:12px; font-weight:700; white-space:nowrap;">Tinggi Baris:</label>
+            <input type="range" id="ceklisRowHeightSlider" min="14" max="48" value="24" style="width:110px;" oninput="updateCeklisRowHeight(this.value)">
+            <span id="ceklisRowHeightLabel" style="font-size:12px; font-weight:800; color:#ea580c; min-width:34px;">24px</span>
+          </div>
+          <button class="btn-primary" onclick="printCeklisLandscape()">🖨️ Cetak Ceklis</button>
+        </div>
+      </div>
+
+      <div class="legend-strip no-print">
+        <span style="font-weight:700;">Keterangan:</span>
+        <span class="legend-item"><span class="swatch cek-paid" style="display:inline-grid; place-items:center; font-size:12px; line-height:1;">✓</span> Ceklis (Putih): Lunas</span>
+        <span class="legend-item"><span class="swatch cek-holiday"></span> Putih Bersih: Libur penarikan iuran</span>
+        <span class="legend-item"><span class="swatch cek-green-new"></span> Hijau Muda: Warga baru sebelum pembayaran pertama</span>
+        <span class="legend-item"><span class="swatch cek-red" style="display:inline-grid; place-items:center; font-size:8px; line-height:1;">10rb</span> Merah: Belum bayar s.d. batas bulan berjalan</span>
+        <span class="legend-item"><span class="swatch cek-future"></span> Abu-abu: Bulan belum berjalan</span>
+        <span class="legend-item"><span class="swatch cek-blue"></span> Biru: Bebas iuran</span>
+      </div>
+
+      <div class="ceklis-print-header" id="ceklisPrintHeader">
+        <div class="ceklis-title-1" id="outCeklisJudul1">DAFTAR CEKLIS IURAN DANA LINGKUNGAN WARGA RT 004 / RW 005</div>
+        <div class="ceklis-title-2" id="outCeklisJudul2">KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK • PERIODE NOVEMBER 2024 – FEBRUARI 2027</div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table" id="tabelCeklis">
+          <thead id="theadCeklis"></thead>
+          <tbody id="tbodyCeklis"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. LAPORAN KAS LINGKUNGAN (READ-ONLY) ==================== -->
+  <section id="view-laporan" class="view">
+    <div class="card no-print">
+      <div class="card-header" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+        <div>
+          <h2 class="card-title">Pembukuan Uang Kas RT 004 / RW 005</h2>
+          <p class="card-sub">Laporan rincian pemasukan dan pengeluaran kas lingkungan secara transparan</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div style="display:flex; align-items:center; gap:8px; background:#fefce8; border:1px solid #fde68a; padding:6px 12px; border-radius:8px;">
+            <label for="laporanRowHeightSlider" style="font-size:12px; font-weight:700; white-space:nowrap;">Tinggi Baris:</label>
+            <input type="range" id="laporanRowHeightSlider" min="14" max="48" value="24" style="width:110px;" oninput="updateLaporanRowHeight(this.value)">
+            <span id="laporanRowHeightLabel" style="font-size:12px; font-weight:800; color:#ea580c; min-width:34px;">24px</span>
+          </div>
+          <button class="btn-primary" onclick="printLaporanPortrait()">🖨️ Cetak Pembukuan Uang Kas</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="laporan-paper" id="laporanPreviewArea">
+      <div class="kas-doc-title">
+        <h2 id="outLapJudul1">PEMBUKUAN UANG KAS RT 004 RW 005</h2>
+        <h3 id="outLapJudul2">KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK</h3>
+      </div>
+
+      <table class="uang-kas-tbl">
+        <thead>
+          <tr>
+            <th style="width:36px;">NO</th>
+            <th style="width:125px;">TANGGAL</th>
+            <th>KETERANGAN</th>
+            <th style="width:125px;">PEMASUKAN</th>
+            <th style="width:125px;">PENGELUARAN</th>
+            <th style="width:130px;">SALDO</th>
+          </tr>
+        </thead>
+        <tbody id="lapUangKasExactBody"></tbody>
+      </table>
+
+      <div class="ttd-grid" id="lapTtdSection" style="display:none;">
+        <div>
+          <div>Mengetahui,</div>
+          <div>Ketua RT 004 / RW 005</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-nama" id="outLapKetua">Bpk. Asep</div>
+        </div>
+        <div></div>
+        <div>
+          <div id="outLapTempatTgl">Depok, 5 Desember 2026</div>
+          <div>Bendahara RT 004</div>
+          <div class="ttd-space"></div>
+          <div class="ttd-nama" id="outLapBendahara">M. Amirludin Ridwan, S.Pd.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+// Tempelkan URL Web App Apps Script di bawah ini (di dalam tanda kutip) agar halaman GitHub otomatis menarik data live saat dibuka:
+const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw_9VnCKn3_m1MpfncOITINCO6ZkAzzAl7Ildz2XffECm-GTSWsa-rBZp_7_CPjVb8/exec';
+
+const TARIF_CEKLIS = 25000;
+const STORAGE_KEY = 'rekap_dana_lingkungan_public_viewer_v1';
+const URL_STORAGE_KEY = 'rekap_dana_lingkungan_public_api_url';
+
+const MONTHS = [
+  { key: 'Nov24', label: 'Nov 2024', fullLabel: 'November 2024', isoMonth: '2024-11', year: 2024 },
+  { key: 'Des24', label: 'Des 2024', fullLabel: 'Desember 2024', isoMonth: '2024-12', year: 2024 },
+  { key: 'Jan25', label: 'Jan 2025', fullLabel: 'Januari 2025', isoMonth: '2025-01', year: 2025 },
+  { key: 'Feb25', label: 'Feb 2025', fullLabel: 'Februari 2025', isoMonth: '2025-02', year: 2025 },
+  { key: 'Mar25', label: 'Mar 2025', fullLabel: 'Maret 2025', isoMonth: '2025-03', year: 2025 },
+  { key: 'Apr25', label: 'Apr 2025', fullLabel: 'April 2025', isoMonth: '2025-04', year: 2025 },
+  { key: 'Mei25', label: 'Mei 2025', fullLabel: 'Mei 2025', isoMonth: '2025-05', year: 2025 },
+  { key: 'Jun25', label: 'Jun 2025', fullLabel: 'Juni 2025', isoMonth: '2025-06', year: 2025 },
+  { key: 'Jul25', label: 'Jul 2025', fullLabel: 'Juli 2025', isoMonth: '2025-07', year: 2025 },
+  { key: 'Agu25', label: 'Agu 2025', fullLabel: 'Agustus 2025', isoMonth: '2025-08', year: 2025 },
+  { key: 'Sep25', label: 'Sep 2025', fullLabel: 'September 2025', isoMonth: '2025-09', year: 2025 },
+  { key: 'Okt25', label: 'Okt 2025', fullLabel: 'Oktober 2025', isoMonth: '2025-10', year: 2025 },
+  { key: 'Nov25', label: 'Nov 2025', fullLabel: 'November 2025', isoMonth: '2025-11', year: 2025 },
+  { key: 'Des25', label: 'Des 2025', fullLabel: 'Desember 2025', isoMonth: '2025-12', year: 2025 },
+  { key: 'Jan26', label: 'Jan 2026', fullLabel: 'Januari 2026', isoMonth: '2026-01', year: 2026 },
+  { key: 'Feb26', label: 'Feb 2026', fullLabel: 'Februari 2026', isoMonth: '2026-02', year: 2026 },
+  { key: 'Mar26', label: 'Mar 2026', fullLabel: 'Maret 2026', isoMonth: '2026-03', year: 2026 },
+  { key: 'Apr26', label: 'Apr 2026', fullLabel: 'April 2026', isoMonth: '2026-04', year: 2026 },
+  { key: 'Mei26', label: 'Mei 2026', fullLabel: 'Mei 2026', isoMonth: '2026-05', year: 2026 },
+  { key: 'Jun26', label: 'Jun 2026', fullLabel: 'Juni 2026', isoMonth: '2026-06', year: 2026 },
+  { key: 'Jul26', label: 'Jul 2026', fullLabel: 'Juli 2026', isoMonth: '2026-07', year: 2026 },
+  { key: 'Agu26', label: 'Agu 2026', fullLabel: 'Agustus 2026', isoMonth: '2026-08', year: 2026 },
+  { key: 'Sep26', label: 'Sep 2026', fullLabel: 'September 2026', isoMonth: '2026-09', year: 2026 },
+  { key: 'Okt26', label: 'Okt 2026', fullLabel: 'Oktober 2026', isoMonth: '2026-10', year: 2026 },
+  { key: 'Nov26', label: 'Nov 2026', fullLabel: 'November 2026', isoMonth: '2026-11', year: 2026 },
+  { key: 'Des26', label: 'Des 2026', fullLabel: 'Desember 2026', isoMonth: '2026-12', year: 2026 },
+  { key: 'Jan27', label: 'Jan 2027', fullLabel: 'Januari 2027', isoMonth: '2027-01', year: 2027 },
+  { key: 'Feb27', label: 'Feb 2027', fullLabel: 'Februari 2027', isoMonth: '2027-02', year: 2027 }
+];
+
+// ==================== DATA SNAPSHOT TERBARU DARI GOOGLE SHEETS ====================
+const EMBEDDED_WARGA_CSV = `ID_Warga,No_Urut,No_Rumah,Nama_Warga,Keterangan,Tgl_Masuk,Pindah,Tgl_Pindah,Status_Aktif,Catatan
+w_imp_1_1796436447300,1,-,RT ASEP,Tetap,2024-11-01,Tidak,,Aktif,Ketua RT
+w_imp_2_1796436447301,2,-,DARYONO,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_3_1796436447301,3,-,PINGKI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_4_1796436447301,4,-,CANDRA,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_5_1796436447301,5,-,JAENUDIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_6_1796436447301,6,-,TEH IDA,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_7_1796436447301,7,-,IBU YUNMA,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_8_1796436447301,8,-,PAK MIS,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_9_1796436447301,9,-,KRIS HERMAWAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_10_1796436447301,10,-,MAK ONYANG,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_11_1796436447301,11,-,WALUYO,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_12_1796436447301,12,-,NEIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_13_1796436447301,13,-,CECEP,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_14_1796436447301,14,-,AB RAMLI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_15_1796436447301,15,-,ABDUL CHAIR,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_16_1796436447301,16,-,HERMAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_17_1796436447301,17,-,AMIRLUDIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_18_1796436447301,18,-,Y. SUHERLAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_19_1796436447301,19,-,PAK UDI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_20_1796436447301,20,-,MARNO,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_21_1796436447302,21,-,MARJUKI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_22_1796436447302,22,-,SARIP,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_23_1796436447302,23,-,IDRIS,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_24_1796436447302,24,-,HUMAEDI,Bebas Iuran,2024-11-01,Tidak,,Aktif,Bebas iuran lingkungan
+w_imp_25_1796436447302,25,-,RW NEMIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_26_1796436447302,26,-,ACHMAD JUAENI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_27_1796436447302,27,-,AJAT,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_28_1796436447302,28,-,SOPYAN HADI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_29_1796436447302,29,-,RIDWAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_30_1796436447302,30,-,IMAM MUSLAH,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_31_1796436447302,31,-,ANDI HAKIM,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_32_1796436447302,32,-,TEH YEYET (mamah al),Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_33_1796436447302,33,-,ALDI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_34_1796436447302,34,-,DICKY,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_35_1796436447302,35,-,HIKMAT SULAEMAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_36_1796436447302,36,-,RENAL,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_37_1796436447302,37,-,DHARMA,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_38_1796436447302,38,-,INDRAYANA,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_39_1796436447302,39,-,ADAM,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_40_1796436447302,40,-,WAERUDIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_41_1796436447302,41,-,APIT,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_42_1796436447302,42,-,DAKA MARTIN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_43_1796436447302,43,-,ROY BENGKEL,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_44_1796436447302,44,-,AGUS BH IWAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_45_1796436447302,45,-,FAIDI YUSRI,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_46_1796436447302,46,-,AGUNG,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_47_1796436447302,47,-,TEDI IRAWAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_48_1796436447302,48,-,IBRAHIM HASAN,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_49_1796436447302,49,-,IBNU MALIK,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_50_1796436447302,50,-,DANU,Tetap,2024-11-01,Tidak,,Aktif,
+w_imp_51_1796436447302,51,-,ARYA,Tetap,2024-11-01,Tidak,,Aktif,K. P Yakub
+w_imp_52_1796436447302,52,-,JAJA ACENG,Tetap,2024-11-01,Tidak,,Aktif,K. P Ust. Hikmat
+w_imp_53_1796436447302,53,-,ALI,Tetap,2024-11-01,Tidak,,Aktif,K. P Ust. Hikmat
+w_imp_54_1796436447303,54,-,JAJANG AYAM,Tetap,2024-11-01,Tidak,,Aktif,K. P Ust. Hikmat
+w_imp_55_1796436447303,55,-,AEP,Tetap,2024-11-01,Tidak,,Aktif,K. P Ust. Hikmat
+w_imp_56_1796436447303,56,-,RENI,Tetap,2024-11-01,Tidak,,Aktif,K. P RW
+w_imp_57_1796436447303,57,-,GOFUR,Tetap,2024-11-01,Tidak,,Aktif,K. P Makin
+w_imp_58_1796436447303,58,-,PUJI,Baru,2025-06-01,Tidak,,Aktif,K. P Makin | Warga baru
+w_imp_59_1796436447303,59,-,BU NURUL,Tetap,2024-11-01,Tidak,,Aktif,K. P Makin
+w_imp_60_1796436447303,60,-,IWAN PUTRA,Tetap,2024-11-01,Tidak,,Aktif,K. P Makin
+w_imp_61_1796436447303,61,-,PAK SAWAL,Tetap,2024-11-01,Tidak,,Aktif,K. P Makin
+w_imp_62_1796436447303,62,-,P AGUS,Baru,2025-07-01,Tidak,,Aktif,K. P Makin | Warga baru
+w_imp_63_1796436447303,63,-,DODI ENGKONG,Tetap,2024-11-01,Tidak,,Aktif,K. P Tata
+w_imp_64_1796436447303,64,-,SAMSI,Tetap,2024-11-01,Tidak,,Aktif,K. P Tata
+w_imp_65_1796436447303,65,-,ANTO,Tetap,2024-11-01,Tidak,,Aktif,K. P Tata
+w_imp_66_1796436447303,66,-,BAHRI,Baru,2025-09-01,Tidak,,Aktif,Warga baru
+w_imp_67_1796436447303,67,-,TONI,Baru,2025-09-01,Tidak,,Aktif,Warga baru
+w_imp_68_1796436447303,68,-,ASRUL,Baru,2025-12-01,Tidak,,Aktif,K. Pak Agus | Warga baru
+w_imp_69_1796436447303,69,-,BU ROS,Bebas Iuran,2024-11-01,Tidak,,Aktif,Bebas iuran lingkungan
+w_imp_70_1796436447303,70,-,WIDI,Bebas Iuran,2024-11-01,Tidak,,Aktif,Bebas iuran lingkungan
+w_imp_71_1796436447303,71,-,SALON KECANTIKAN,Baru,2026-01-01,Tidak,,Aktif,Warga baru
+w_imp_72_1796436447303,72,-,TIO,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_73_1796436447303,73,-,PAK WISNU,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_74_1796436447303,74,-,ERWIN,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_75_1796436447303,75,-,NOVI,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_76_1796436447303,76,-,GALIH,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_77_1796436447303,77,-,ELIS,Baru,2024-11-01,Tidak,,Aktif,
+w_imp_78_1796436447303,78,-,GUNADI,Tetap,2024-11-01,Ya,2025-02-01,Tidak Aktif,Warga lama tidak aktif
+w_imp_79_1796436447303,79,-,ARIS EBOT,Tetap,2024-11-01,Ya,2025-01-01,Tidak Aktif,Warga lama tidak aktif
+w_imp_80_1796436447303,80,-,ABIDIN,Tetap,2024-11-01,Ya,2025-02-01,Tidak Aktif,K. P Yakub | Warga lama tidak aktif
+w_imp_81_1796436447303,81,-,AYIT-FAJAR,Tetap,2024-11-01,Ya,2025-11-01,Tidak Aktif,K. P Yakub | Warga lama tidak aktif | beda orang kosong kontrakan di bulan September
+w_imp_82_1796436447303,82,-,ASEP,Tetap,2024-11-01,Ya,2025-03-01,Tidak Aktif,K. P RW | Warga lama tidak aktif
+w_imp_83_1796436447303,83,-,JAJA BATAGOR,Tetap,2024-11-01,Ya,,Tidak Aktif,K. P Ust. Hikmat | Warga lama tidak aktif
+w_imp_84_1796436447303,84,-,ROMAN,Tetap,2024-11-01,Ya,,Tidak Aktif,Warga lama tidak aktif
+w_imp_85_1796436447303,85,-,BU EDI (pindah),Tetap,2024-11-01,Ya,2025-08-01,Tidak Aktif,K. P B.H. Iwan | Warga lama tidak aktif
+w_imp_86_1796436447303,86,-,BU ROMLI(pindah),Tetap,2024-11-01,Ya,2025-06-01,Tidak Aktif,K. P H. Rasim | Warga lama tidak aktif
+w_imp_87_1796436447303,87,-,UDA PADANG,Tetap,2024-11-01,Ya,2025-11-01,Tidak Aktif,K. P H. Rasim | Warga lama tidak aktif
+w_imp_88_1796436447303,88,-,JIO,Tetap,2024-11-01,Ya,2025-02-01,Tidak Aktif,K. P Boim | Warga lama tidak aktif
+w_imp_89_1796436447303,89,-,NEPATI,Tetap,2024-11-01,Ya,2025-02-01,Tidak Aktif,K. P Makin | Warga lama tidak aktif
+w_imp_90_1796436447303,90,-,RAFLI (pindah),Tetap,2024-11-01,Ya,2025-08-01,Tidak Aktif,K. P Makin | Warga lama tidak aktif
+w_imp_91_1796436447303,91,-,BILQIS,Tetap,2024-11-01,Ya,,Tidak Aktif,K. Nyai | Warga lama tidak aktif
+w_imp_92_1796436447303,92,-,PAK ILHAM,Tetap,2024-11-01,Ya,2026-05-01,Tidak Aktif,Warga lama tidak aktif
+w_imp_93_1796436447303,93,-,AYAM NAKULA,Baru,2025-11-01,Ya,2026-06-01,Tidak Aktif,Warga baru | Warga lama tidak aktif
+w_imp_94_1796436447303,94,-,AMOR,Tetap,2024-11-01,Ya,2025-01-01,Tidak Aktif,Warga lama tidak aktif
+w_imp_95_1796436447303,95,-,ABDUL HALIM,Tetap,2024-11-01,Ya,2026-06-01,Tidak Aktif,Warga lama tidak aktif
+w_imp_96_1796436447303,96,-,ANDHIKA,Tetap,2024-11-01,Ya,2026-07-01,Tidak Aktif,Pindah domisili Juli 2026
+w_imp_97_1796436447303,97,-,MANSURUDIN,Tetap,2024-11-01,Ya,2026-07-01,Tidak Aktif,Pindah domisili Juli 2026
+w_imp_98_1796436447303,98,-,FATUR ROHMAN,Tetap,2024-11-01,Ya,2026-07-01,Tidak Aktif,K. P Yakub | Pindah domisili Juli 2026
+w_imp_99_1796436447303,99,-,MANG ADE,Tetap,2024-11-01,Ya,2026-07-01,Tidak Aktif,K. P Kris | Pindah domisili Juli 2026
+w_imp_100_1796436447303,100,-,OPANG MANIK,Baru,2026-04-01,Ya,2026-07-01,Tidak Aktif,K. P Makin | Warga baru | Pindah domisili Juli 2026`;
+
+const EMBEDDED_IURAN_CSV = `ID_Warga,No_Rumah,Nama_Warga,Keterangan,Status_Aktif,Nov24,Des24,Jan25,Feb25,Mar25,Apr25,Mei25,Jun25,Jul25,Agu25,Sep25,Okt25,Nov25,Des25,Jan26,Feb26,Mar26,Apr26,Mei26,Jun26,Jul26,Agu26,Sep26,Okt26,Nov26,Des26,Jan27,Feb27,Total_Iuran_Rp,Total_Bulan_Lunas
+w_imp_1_1796436447300,-,RT ASEP,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,50000,0,50000,0,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,25000,0,0,525000,21
+w_imp_2_1796436447301,-,DARYONO,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,10000,40000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_3_1796436447301,-,PINGKI,Tetap,Aktif,0,50000,0,50000,0,0,0,0,100000,0,50000,0,0,0,0,0,0,0,0,175000,0,0,0,0,0,0,0,0,425000,17
+w_imp_4_1796436447301,-,CANDRA,Tetap,Aktif,300000,0,0,0,0,0,0,0,0,0,0,0,0,0,300000,0,0,0,0,0,0,0,0,0,0,0,0,0,600000,24
+w_imp_5_1796436447301,-,JAENUDIN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_6_1796436447301,-,TEH IDA,Tetap,Aktif,150000,0,0,0,0,0,0,0,25000,25000,25000,100000,0,0,0,0,0,50000,0,175000,0,0,0,0,0,0,0,0,550000,22
+w_imp_7_1796436447301,-,IBU YUNMA,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_8_1796436447301,-,PAK MIS,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,0,0,25000,25000,25000,0,0,25000,0,0,25000,25000,0,50000,25000,0,25000,0,0,0,0,375000,15
+w_imp_9_1796436447301,-,KRIS HERMAWAN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_10_1796436447301,-,MAK ONYANG,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,50000,0,25000,25000,25000,25000,25000,0,0,25000,25000,0,50000,25000,0,0,0,0,0,0,450000,18
+w_imp_11_1796436447301,-,WALUYO,Tetap,Aktif,25000,20000,25000,10000,0,0,25000,25000,10000,0,30000,50000,50000,50000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,345000,13
+w_imp_12_1796436447301,-,NEIN,Tetap,Aktif,25000,25000,25000,0,0,0,25000,0,0,0,100000,0,0,0,100000,0,0,0,0,100000,0,0,0,0,0,0,0,0,400000,16
+w_imp_13_1796436447301,-,CECEP,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_14_1796436447301,-,AB RAMLI,Tetap,Aktif,25000,0,25000,0,0,0,0,0,50000,0,75000,0,0,0,0,0,0,0,25000,25000,0,0,0,0,0,0,0,0,225000,9
+w_imp_15_1796436447301,-,ABDUL CHAIR,Tetap,Aktif,25000,25000,25000,0,0,0,25000,50000,100000,0,0,0,25000,25000,0,0,0,50000,25000,25000,0,0,50000,0,0,0,0,0,450000,18
+w_imp_16_1796436447301,-,HERMAN,Tetap,Aktif,25000,25000,25000,20000,0,0,25000,25000,25000,25000,15000,15000,15000,25000,20000,0,0,20000,30000,25000,25000,25000,25000,50000,0,0,0,0,485000,19
+w_imp_17_1796436447301,-,AMIRLUDIN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_18_1796436447301,-,Y. SUHERLAN,Tetap,Aktif,25000,25000,25000,0,0,0,50000,25000,25000,25000,25000,0,50000,25000,25000,0,0,0,50000,0,50000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_19_1796436447301,-,PAK UDI,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_20_1796436447301,-,MARNO,Tetap,Aktif,10000,35000,25000,25000,0,0,15000,35000,25000,20000,30000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,495000,19
+w_imp_21_1796436447302,-,MARJUKI,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_22_1796436447302,-,SARIP,Tetap,Aktif,25000,25000,0,50000,0,0,25000,25000,25000,25000,0,25000,0,75000,25000,0,0,25000,25000,0,25000,0,0,0,0,0,0,0,400000,16
+w_imp_23_1796436447302,-,IDRIS,Tetap,Aktif,25000,25000,25000,25000,0,0,0,50000,25000,25000,25000,0,25000,0,25000,0,0,75000,25000,25000,25000,25000,0,0,0,0,0,0,450000,18
+w_imp_24_1796436447302,-,HUMAEDI,Bebas Iuran,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Bebas
+w_imp_25_1796436447302,-,RW NEMIN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,0,50000,25000,25000,25000,25000,100000,0,0,0,0,0,0,50000,0,100000,0,0,0,0,0,525000,21
+w_imp_26_1796436447302,-,ACHMAD JUAENI,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,20000,30000,25000,25000,20000,20000,35000,0,0,20000,20000,35000,25000,25000,25000,0,0,0,0,0,475000,19
+w_imp_27_1796436447302,-,AJAT,Tetap,Aktif,25000,0,0,75000,0,0,25000,0,25000,0,0,0,25000,50000,0,0,0,0,0,25000,0,0,0,250000,0,0,0,0,500000,20
+w_imp_28_1796436447302,-,SOPYAN HADI,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,50000,0,0,0,0,525000,21
+w_imp_29_1796436447302,-,RIDWAN,Tetap,Aktif,25000,25000,25000,0,0,0,50000,0,50000,0,0,75000,0,0,0,0,0,75000,0,75000,0,0,0,100000,0,0,0,0,500000,20
+w_imp_30_1796436447302,-,IMAM MUSLAH,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,50000,0,0,0,0,525000,21
+w_imp_31_1796436447302,-,ANDI HAKIM,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_32_1796436447302,-,TEH YEYET (mamah al),Tetap,Aktif,25000,25000,25000,0,0,0,50000,0,50000,0,0,75000,0,0,0,0,0,75000,0,75000,0,0,0,100000,0,0,0,0,500000,20
+w_imp_33_1796436447302,-,ALDI,Tetap,Aktif,25000,25000,25000,0,0,0,0,100000,0,0,100000,0,0,100000,0,0,0,0,0,0,0,200000,0,0,0,0,0,0,575000,23
+w_imp_34_1796436447302,-,DICKY,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,50000,0,0,50000,25000,50000,0,50000,0,0,0,50000,0,25000,50000,0,25000,0,0,0,0,500000,20
+w_imp_35_1796436447302,-,HIKMAT SULAEMAN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_36_1796436447302,-,RENAL,Tetap,Aktif,10000,10000,0,20000,0,0,25000,10000,10000,10000,0,0,50000,0,0,0,0,20000,0,15000,10000,20000,0,0,0,0,0,0,210000,8
+w_imp_37_1796436447302,-,DHARMA,Tetap,Aktif,25000,25000,25000,10000,0,0,10000,25000,25000,25000,25000,15000,15000,20000,15000,0,0,15000,25000,25000,10000,15000,15000,25000,0,0,0,0,390000,15
+w_imp_38_1796436447302,-,INDRAYANA,Tetap,Aktif,25000,25000,25000,25000,0,0,50000,0,25000,50000,0,25000,25000,25000,50000,0,0,0,50000,0,25000,25000,0,100000,0,0,0,0,550000,22
+w_imp_39_1796436447302,-,ADAM,Tetap,Aktif,25000,25000,25000,25000,0,0,50000,0,50000,0,50000,0,50000,0,50000,0,0,0,100000,0,0,0,50000,0,0,0,0,0,500000,20
+w_imp_40_1796436447302,-,WAERUDIN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_41_1796436447302,-,APIT,Tetap,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+w_imp_42_1796436447302,-,DAKA MARTIN,Tetap,Aktif,25000,25000,0,0,0,0,100000,0,0,0,0,0,0,75000,100000,0,0,0,0,0,0,0,0,100000,0,0,0,0,425000,17
+w_imp_43_1796436447302,-,ROY BENGKEL,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_44_1796436447302,-,AGUS BH IWAN,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,0,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,475000,19
+w_imp_45_1796436447302,-,FAIDI YUSRI,Tetap,Aktif,0,50000,25000,25000,0,0,0,100000,0,0,0,0,0,0,0,0,0,200000,0,0,150000,0,0,0,0,0,0,0,550000,22
+w_imp_46_1796436447302,-,AGUNG,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,100000,0,0,0,100000,0,0,0,0,0,100000,0,0,0,100000,0,0,0,0,0,550000,22
+w_imp_47_1796436447302,-,TEDI IRAWAN,Tetap,Aktif,0,50000,25000,25000,0,0,25000,0,0,75000,25000,0,0,0,0,0,0,0,0,0,100000,0,0,0,0,0,0,0,325000,13
+w_imp_48_1796436447302,-,IBRAHIM HASAN,Tetap,Aktif,0,50000,0,50000,0,0,100000,200000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,400000,16
+w_imp_49_1796436447302,-,IBNU MALIK,Tetap,Aktif,25000,25000,0,0,0,0,25000,25000,0,50000,0,0,0,0,0,0,0,125000,0,0,0,0,0,0,0,0,0,0,275000,11
+w_imp_50_1796436447302,-,DANU,Tetap,Aktif,0,25000,25000,25000,0,0,0,0,25000,25000,0,0,25000,25000,25000,0,0,25000,25000,0,25000,25000,25000,10000,0,0,0,0,335000,13
+w_imp_51_1796436447302,-,ARYA,Tetap,Aktif,25000,25000,0,50000,0,0,0,25000,25000,25000,25000,25000,0,50000,25000,0,0,25000,25000,0,50000,25000,25000,25000,0,0,0,0,475000,19
+w_imp_52_1796436447302,-,JAJA ACENG,Tetap,Aktif,25000,20000,30000,20000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,25000,0,25000,25000,15000,0,0,0,0,410000,16
+w_imp_53_1796436447302,-,ALI,Tetap,Aktif,25000,25000,0,25000,0,0,25000,0,25000,0,25000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,175000,7
+w_imp_54_1796436447303,-,JAJANG AYAM,Tetap,Aktif,25000,25000,25000,25000,0,0,15000,25000,0,0,25000,0,0,25000,0,0,0,0,0,25000,0,10000,25000,15000,0,0,0,0,265000,10
+w_imp_55_1796436447303,-,AEP,Tetap,Aktif,25000,0,30000,25000,0,0,25000,0,25000,25000,25000,25000,0,0,25000,0,0,0,25000,15000,15000,20000,25000,0,0,0,0,0,330000,13
+w_imp_56_1796436447303,-,RENI,Tetap,Aktif,0,25000,25000,0,0,0,0,0,0,0,25000,25000,25000,0,0,0,0,10000,0,25000,0,25000,25000,25000,0,0,0,0,235000,9
+w_imp_57_1796436447303,-,GOFUR,Tetap,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+w_imp_58_1796436447303,-,PUJI,Baru,Aktif,0,0,0,0,0,0,0,25000,25000,25000,0,50000,50000,0,0,0,0,50000,25000,0,0,25000,25000,0,0,0,0,0,300000,12
+w_imp_59_1796436447303,-,BU NURUL,Tetap,Aktif,25000,25000,0,0,0,0,25000,0,25000,25000,25000,25000,25000,25000,0,0,0,25000,25000,25000,25000,0,0,0,0,0,0,0,325000,13
+w_imp_60_1796436447303,-,IWAN PUTRA,Tetap,Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,500000,20
+w_imp_61_1796436447303,-,PAK SAWAL,Tetap,Aktif,25000,25000,25000,20000,0,0,25000,0,20000,0,50000,0,0,20000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,210000,8
+w_imp_62_1796436447303,-,P AGUS,Baru,Aktif,0,0,0,0,0,0,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,25000,25000,25000,25000,25000,25000,0,0,0,0,325000,13
+w_imp_63_1796436447303,-,DODI ENGKONG,Tetap,Aktif,20000,25000,25000,20000,0,0,20000,30000,25000,25000,20000,20000,10000,10000,10000,0,0,10000,30000,25000,10000,25000,30000,25000,0,0,0,0,415000,16
+w_imp_64_1796436447303,-,SAMSI,Tetap,Aktif,0,0,0,20000,0,0,25000,10000,20000,25000,25000,15000,25000,15000,20000,0,0,15000,25000,15000,5000,25000,15000,10000,0,0,0,0,310000,12
+w_imp_65_1796436447303,-,ANTO,Tetap,Aktif,0,25000,15000,25000,0,0,13000,5000,25000,0,20000,20000,25000,25000,25000,0,0,25000,20000,10000,15000,25000,25000,20000,0,0,0,0,363000,14
+w_imp_66_1796436447303,-,BAHRI,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,10000,0,10000,10000,0,0,0,0,10000,0,0,0,0,0,0,0,0,0,40000,1
+w_imp_67_1796436447303,-,TONI,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,25000,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,0,0,0,0,300000,12
+w_imp_68_1796436447303,-,ASRUL,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,0,0,25000,25000,25000,25000,25000,0,25000,0,0,0,0,200000,8
+w_imp_69_1796436447303,-,BU ROS,Bebas Iuran,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Bebas
+w_imp_70_1796436447303,-,WIDI,Bebas Iuran,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,Bebas
+w_imp_71_1796436447303,-,SALON KECANTIKAN,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,300000,0,0,0,0,0,0,0,0,0,0,0,0,0,300000,12
+w_imp_72_1796436447303,-,TIO,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,25000,25000,25000,0,0,0,0,125000,5
+w_imp_73_1796436447303,-,PAK WISNU,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,25000,25000,0,0,0,0,100000,4
+w_imp_74_1796436447303,-,ERWIN,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,25000,0,0,0,0,75000,3
+w_imp_75_1796436447303,-,NOVI,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,0,25000,0,0,0,0,50000,2
+w_imp_76_1796436447303,-,GALIH,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,0,0,0,0,25000,1
+w_imp_77_1796436447303,-,ELIS,Baru,Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20000,0,0,0,0,20000,0
+w_imp_78_1796436447303,-,GUNADI,Tetap,Tidak Aktif,25000,25000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75000,3
+w_imp_79_1796436447303,-,ARIS EBOT,Tetap,Tidak Aktif,25000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50000,2
+w_imp_80_1796436447303,-,ABIDIN,Tetap,Tidak Aktif,25000,0,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50000,2
+w_imp_81_1796436447303,-,AYIT-FAJAR,Tetap,Tidak Aktif,0,0,0,0,0,0,25000,25000,25000,25000,0,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,125000,5
+w_imp_82_1796436447303,-,ASEP,Tetap,Tidak Aktif,0,0,20000,10000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30000,1
+w_imp_83_1796436447303,-,JAJA BATAGOR,Tetap,Tidak Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+w_imp_84_1796436447303,-,ROMAN,Tetap,Tidak Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+w_imp_85_1796436447303,-,BU EDI (pindah),Tetap,Tidak Aktif,0,10000,0,0,0,0,25000,10000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70000,2
+w_imp_86_1796436447303,-,BU ROMLI(pindah),Tetap,Tidak Aktif,25000,10000,20000,10000,0,0,30000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95000,3
+w_imp_87_1796436447303,-,UDA PADANG,Tetap,Tidak Aktif,25000,25000,20000,10000,0,0,25000,20000,20000,20000,10000,20000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,195000,7
+w_imp_88_1796436447303,-,JIO,Tetap,Tidak Aktif,0,20000,10000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30000,1
+w_imp_89_1796436447303,-,NEPATI,Tetap,Tidak Aktif,0,0,10000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0
+w_imp_90_1796436447303,-,RAFLI (pindah),Tetap,Tidak Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,175000,7
+w_imp_91_1796436447303,-,BILQIS,Tetap,Tidak Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+w_imp_92_1796436447303,-,PAK ILHAM,Tetap,Tidak Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,25000,25000,25000,0,0,50000,0,0,0,0,0,0,0,0,0,0,375000,15
+w_imp_93_1796436447303,-,AYAM NAKULA,Baru,Tidak Aktif,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,25000,0,0,25000,25000,0,0,0,0,0,0,0,0,0,125000,5
+w_imp_94_1796436447303,-,AMOR,Tetap,Tidak Aktif,0,50000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50000,2
+w_imp_95_1796436447303,-,ABDUL HALIM,Tetap,Tidak Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,50000,0,25000,25000,0,0,25000,25000,0,0,0,0,0,0,0,0,0,375000,15
+w_imp_96_1796436447303,-,ANDHIKA,Tetap,Tidak Aktif,25000,25000,25000,0,0,0,25000,0,25000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,125000,5
+w_imp_97_1796436447303,-,MANSURUDIN,Tetap,Tidak Aktif,0,50000,25000,25000,0,0,25000,0,0,75000,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200000,8
+w_imp_98_1796436447303,-,FATUR ROHMAN,Tetap,Tidak Aktif,0,0,0,0,0,0,0,25000,0,0,25000,25000,25000,25000,25000,0,0,25000,25000,25000,0,0,0,0,0,0,0,0,225000,9
+w_imp_99_1796436447303,-,MANG ADE,Tetap,Tidak Aktif,25000,25000,25000,25000,0,0,25000,25000,25000,25000,25000,25000,0,25000,50000,0,0,25000,25000,0,0,0,0,0,0,0,0,0,375000,15
+w_imp_100_1796436447303,-,OPANG MANIK,Baru,Tidak Aktif,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,25000,25000,0,0,0,0,0,0,0,0,0,50000,2`;
+
+const EMBEDDED_KAS_CSV = `ID_Kas,No,Tanggal,Jenis,Keterangan,Pemasukan,Pengeluaran,Saldo,Group_Mode
+pdf_1,1,2024-02-27,Pemasukan,Terima Saldo awal dari Ketua RT004,165000,0,165000,auto
+pdf_2,2,2024-05-24,Pemasukan,Penagihan Dana Sosial,700000,0,865000,auto
+pdf_3,,2024-05-24,Pengeluaran,Biaya Operasional,0,100000,765000,auto
+pdf_4,3,2024-06-02,Pengeluaran,Gorot,0,110000,655000,auto
+pdf_5,4,2024-06-23,Pemasukan,Penagihan Dana Sosial,500000,0,1155000,auto
+pdf_6,,2024-06-23,Pengeluaran,Biaya Operasional,0,100000,1055000,auto
+pdf_7,,2024-06-23,Pengeluaran,Lampu Jalan + sensor,0,150000,905000,auto
+pdf_8,,2024-06-23,Pengeluaran,"Iuran 1 Muharram ""Pawai Obor""",0,200000,705000,auto
+pdf_9,5,2024-07-14,Pengeluaran,Perbaikan Lampu jalan,0,50000,655000,auto
+pdf_10,6,2024-07-27,Pengeluaran,Iuran Agustusan,0,250000,405000,auto
+pdf_11,,2024-07-27,Pengeluaran,Iuran Konsumsi Screening Kesehatan,0,50000,355000,auto
+pdf_12,7,2024-08-11,Pengeluaran,Konsumsi Gorol Lapangan badminton,0,100000,255000,auto
+pdf_13,8,2024-08-19,Pemasukan,Uang Kas Arisan,600000,0,855000,auto
+pdf_14,9,2024-09-14,Pengeluaran,Uang Duka,0,400000,455000,auto
+pdf_15,10,2024-09-29,Pemasukan,Dana Lingkungan September 2024,530000,0,985000,auto
+pdf_16,,2024-09-29,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,100000,885000,auto
+pdf_17,11,2024-09-08,Pengeluaran,Perbaikan Lampu Jalan (Mushalla),0,30000,855000,new
+pdf_18,12,2024-10-06,Pengeluaran,Musyawarah Warga RT04,0,300000,555000,auto
+pdf_19,13,2024-10-13,Pengeluaran,Pemasangan CCTV,0,200000,355000,auto
+pdf_20,14,2024-10-30,Pemasukan,Dana Lingkungan Oktober 2024,530000,0,885000,auto
+pdf_21,15,2024-12-03,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,100000,785000,auto
+pdf_22,,2024-12-03,Pemasukan,Dana Lingkungan November 2024,1915000,0,2700000,sub
+pdf_23,,2024-12-03,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,2500000,sub
+pdf_24,,2024-12-03,Pengeluaran,Pembangunan Posyandu RT 005,0,1000000,1500000,sub
+pdf_25,16,2024-12-31,Pengeluaran,Peresmian dan Selamatan Posyandu,0,200000,1300000,auto
+pdf_26,,2024-12-31,Pemasukan,Dana Lingkungan Desember 2024,1750000,0,3050000,sub
+pdf_27,,2024-12-31,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,2850000,sub
+pdf_28,17,2025-01-20,Pengeluaran,"Iuran Isra' Mi'raj Mesjid Nurul Taqwa",0,200000,2650000,auto
+pdf_29,18,2025-01-29,Judul,Penerangan Tenis Meja,0,0,2650000,auto
+pdf_30,,2025-01-29,Pengeluaran,* Kabel 15 m (2x1,5 mm),0,105000,2545000,sub
+pdf_31,,2025-01-29,Pengeluaran,* Steker listrik 2 pcs,0,14000,2531000,sub
+pdf_32,,2025-01-29,Pengeluaran,* Stop kontak 1 pcs,0,18000,2513000,sub
+pdf_33,,2025-01-29,Pengeluaran,* Bet tenis meja 2 pcs,0,100000,2413000,sub
+pdf_34,,2025-01-29,Pengeluaran,* baut kuning HS panjang,0,18000,2395000,sub
+pdf_35,,2025-01-29,Pengeluaran,* Sewa mobil (ambil meja tenis),0,130000,2265000,sub
+pdf_36,,2025-01-29,Pengeluaran,* Lampu TL Philips (2 pcs),0,120000,2145000,sub
+pdf_37,,2025-01-29,Pengeluaran,* Pemasangan sarana penerangan Tenis Meja,0,50000,2095000,sub
+pdf_38,,2025-01-29,Pemasukan,Dana Lingkungan Januari 2025,1440000,0,3535000,sub
+pdf_39,,2025-01-29,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,3335000,sub
+pdf_40,19,2025-02-06,Pengeluaran,"Pembuatan Proposal (Drainase, Hotmix Jalan, Tenda, Kursi, dan Sound)",0,150000,3185000,auto
+pdf_41,20,2025-02-18,Pengeluaran,Dana Kematian,0,400000,2785000,auto
+pdf_42,21,2025-03-06,Pemasukan,Dana Lingkungan Februari 2025,1420000,0,4205000,auto
+pdf_43,,2025-03-06,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,4005000,auto
+pdf_44,22,2025-04-23,Pengeluaran,Patungan RW 05 Pembuatan Banner HUT Kota Depok,0,50000,3955000,auto
+pdf_45,,2025-04-23,Pengeluaran,Perbaikan lampu jalan (pertigaan pak Indra dan Mushola),0,150000,3805000,auto
+pdf_46,23,2025-06-03,Pemasukan,Dana Lingkungan Mei 2025,1628000,0,5433000,auto
+pdf_47,,2025-06-03,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,5233000,auto
+pdf_48,24,2025-06-06,Pengeluaran,Kopi + Rokok Penyembelihan Hewan Qurban,0,307000,4926000,auto
+pdf_49,25,2025-07-09,Pemasukan,Dana Lingkungan Juni 2025,1380000,0,6306000,auto
+pdf_50,,2025-07-09,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,6106000,auto
+pdf_51,26,2025-07-22,Pengeluaran,Iuran Agustusan RW 005,0,300000,5806000,auto
+pdf_52,27,2025-07-28,Pengeluaran,Pembelian Bambu Umbul-umbul 15 batang,0,100000,5706000,auto
+pdf_53,28,2025-08-07,Pemasukan,Dana Lingkungan Juli 2025,1765000,0,7471000,auto
+pdf_54,,2025-08-07,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,7271000,auto
+pdf_55,29,2025-08-10,Pengeluaran,Gorol persiapan Tempat lomba Agustusan (Lapangan Atas),0,200000,7071000,auto
+pdf_56,,2025-08-10,Pengeluaran,Dana Acara Agustusan 2025,0,2000000,5071000,sub
+pdf_57,,2025-08-10,Pemasukan,PB Persada (pinjam kursi lingkungan),50000,0,5121000,sub
+pdf_58,,2025-08-10,Pengeluaran,Acara Maulid Nabi Muhammad di Majlis Ta'lim,0,1000000,4121000,sub
+pdf_59,,2025-08-10,Pengeluaran,Pemasangan CCTV (pos ronda atas),0,65000,4056000,sub
+pdf_60,,2025-08-10,Pemasukan,Dana Lingkungan Agustus 2025,1305000,0,5361000,sub
+pdf_61,,2025-08-10,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,5161000,sub
+pdf_62,30,2025-09-21,Pengeluaran,Pembelian lampu penerangan (2 pcs) +pemasangan,0,160000,5001000,auto
+pdf_63,,2025-09-21,Pengeluaran,Iuran Maulid Nabi Muhammad di Masjid Nurul Taqwa,0,1000000,4001000,sub
+pdf_64,,2025-09-21,Pemasukan,Dana Lingkungan September 2025,1585000,0,5586000,sub
+pdf_65,,2025-09-21,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,5386000,sub
+pdf_66,31,2025-10-14,Pengeluaran,Dana Maulid Nabi Muhammad SAW di Mushola Nurul Hidayah,0,2000000,3386000,auto
+pdf_67,32,2025-11-09,Pemasukan,Dana Lingkungan Oktober 2025,1430000,0,4816000,auto
+pdf_68,,2025-11-09,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,4616000,auto
+pdf_69,33,2025-11-13,Pengeluaran,Maintenance CCTV pos 2 dan pemasangan Memori,0,150000,4466000,auto
+pdf_70,34,2025-12-15,Pemasukan,Dana lingkungan November 2025,1345000,0,5811000,auto
+pdf_71,,2025-12-15,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,5611000,sub
+pdf_72,35,2025-12-24,Pengeluaran,"Pemasangan, pembelian kabel CCTV + memori (depan rumah P Ilham)",0,205000,5406000,auto
+pdf_73,36,2026-01-19,Pemasukan,Dana Lingkungan Desember 2025,1445000,0,6851000,auto
+pdf_74,,2026-01-19,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,6651000,auto
+pdf_75,37,2026-01-04,Judul,Maintenance Lampu (dekat jembatan),0,0,6651000,new
+pdf_76,,2026-01-04,Pengeluaran,* Sensor lampu,0,50000,6601000,sub
+pdf_77,,2026-01-04,Pengeluaran,* Rokok dan Air minum,0,50000,6551000,sub
+pdf_78,38,2026-01-07,Pengeluaran,"Acara Isra' Mi'raj di Masjid Nurut Taqwa",0,1000000,5551000,auto
+pdf_79,39,2026-01-17,Pengeluaran,Penebangan Pohon (penghalang lampu jalan),0,150000,5401000,auto
+pdf_80,,2026-01-17,Pengeluaran,Pembelian Kaca Cembung,0,212000,5189000,auto
+pdf_81,40,2026-01-18,Pemasukan,Salon Kecantikan (pinjam kursi lingkungan),100000,0,5289000,auto
+pdf_82,,2026-01-18,Pengeluaran,Pemasangan Kaca Cembung dan Kabel 3 meter,0,100000,5189000,auto
+pdf_83,41,2026-01-25,Judul,Pemasangan Kanopi Mushola Nurul Hidayah,0,0,5189000,auto
+pdf_84,,2026-01-25,Pengeluaran,"* Spandek Pasir (Ukuran 5m, 1 lembar)",0,300000,4889000,sub
+pdf_85,,2026-01-25,Pengeluaran,* Skrup Ruping 5 Cm (30 pcs),0,15000,4874000,sub
+pdf_86,,2026-01-25,Pengeluaran,* Air Mineral (2 pak),0,36000,4838000,sub
+pdf_87,,2026-01-25,Pengeluaran,* Tutup pipa 3 Inch (1 pcs),0,8000,4830000,sub
+pdf_88,,2026-01-25,Pengeluaran,Rokok,0,185000,4645000,sub
+pdf_89,,2026-01-25,Pengeluaran,* Jasa Tukang,0,250000,4395000,sub
+pdf_90,42,2026-02-08,Pemasukan,Dana Lingkungan Januari 2026,1975000,0,6370000,auto
+pdf_91,,2026-02-08,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,6170000,auto
+pdf_92,43,2026-05-10,Pengeluaran,"Pembuatan Proposal (Drainase, Tenda, dan Bangku)",0,200000,5970000,new
+pdf_93,,2026-05-10,Pengeluaran,Pemasangan nama jalan,0,200000,5770000,sub
+pdf_94,,2026-05-10,Pengeluaran,Perbaikan lampu jalan,0,50000,5720000,sub
+pdf_95,,2026-05-10,Pengeluaran,Pembelian Celengan Infaq dan Shodaqoh,0,125000,5595000,sub
+pdf_96,,2026-05-10,Pengeluaran,Pembuatan dan Cetak Stiker Celengan,0,120000,5475000,sub
+pdf_97,,2026-05-10,Pengeluaran,Print Laporan Dana Sosial,0,5000,5470000,sub
+pdf_98,44,2026-05-10,Pemasukan,Dana Lingkungan April 2026,1660000,0,7130000,new
+pdf_99,,2026-05-10,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,6930000,sub
+pdf_100,45,2026-05-27,Pengeluaran,Rokok Penyembelihan Hewan Qurban,0,172000,6758000,auto
+pdf_101,46,2026-06-17,Pemasukan,Dana Lingkungan Mei 2026,1435000,0,8193000,auto
+pdf_102,,2026-06-17,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,7993000,auto
+pdf_103,47,2026-07-10,Pemasukan,Dana Lingkungan Juni 2026,1540000,0,9533000,auto
+pdf_104,,2026-07-10,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,9333000,auto
+pdf_105,48,2026-07-31,Pengeluaran,"Pengajian Bulanan RW 005 di Masjid Jami' Nurut Taqwa",0,100000,9233000,auto
+pdf_106,49,2026-08-20,Pemasukan,Dana Lingkungan Juli 2026,1340000,0,10573000,auto
+pdf_107,,2026-08-20,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,10373000,auto
+pdf_108,50,2026-08-05,Pengeluaran,Dana Kegiatan 17 Agustus,0,2000000,8373000,auto
+pdf_109,,2026-08-05,Pengeluaran,Lampu Hias Agustusan,0,750800,7622200,sub
+pdf_110,,2026-08-05,Pengeluaran,Pemasangan Lampu Hias Agustusan I dan Rapat Ibu-ibu panitia lomba 17,0,178000,7444200,sub
+pdf_111,51,2026-08-09,Pengeluaran,Pemasangan Lampu Hias Agustusan II,0,227000,7217200,auto
+pdf_112,52,2026-08-15,Pengeluaran,Kerja bakti I (bersih lapangan),0,296000,6921200,auto
+pdf_113,,2026-08-15,Pengeluaran,Lomba Bulu Tangkis tingkat RW,0,150000,6771200,sub
+pdf_114,53,2026-08-16,Pengeluaran,Kerja bakti II (Pemasangan dekorasai lapangan),0,127000,6644200,auto
+pdf_115,54,2026-09-05,Pemasukan,Dana Lingkungan Agustus 2026,1415000,0,8059200,auto
+pdf_116,,2026-09-05,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,7859200,auto
+pdf_117,55,2026-09-18,Pemasukan,Dana Lingkungan September 2026,1210000,0,9069200,auto
+pdf_118,,2026-09-18,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,8869200,sub
+pdf_119,,2026-09-18,Pengeluaran,Acara Maulid Nabi Muhammad SAW di Masjid Nuruttaqwa,0,700000,8169200,sub
+pdf_120,,2026-09-18,Pengeluaran,"Acara Maulid Nabi Muhammad SAW di Majlis Ta'lim Al Amin",0,1000000,7169200,sub
+pdf_121,56,2026-11-14,Pemasukan,Dana Lingkungan Oktober 2026,1665000,0,8834200,auto
+pdf_122,,2026-11-14,Pengeluaran,Petugas Penarikan Dana Lingkungan,0,200000,8634200,sub
+pdf_123,,2026-11-14,Pengeluaran,Acara Maulid Nabi Muhammad SAW di Mushola Nurul Hidayah,0,2000000,6634200,sub`;
+
+function parseCsvLine(line, sep = ',') {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+      else { inQuotes = !inQuotes; }
+    } else if (ch === sep && !inQuotes) {
+      out.push(cur); cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function buildSnapshotData() {
+  const wLines = EMBEDDED_WARGA_CSV.trim().split(/\r?\n/);
+  const warga = [];
+  for (let i = 1; i < wLines.length; i++) {
+    const c = parseCsvLine(wLines[i]);
+    const ket = (c[4] || 'Tetap').trim();
+    const pindahBool = (c[6] || '').toLowerCase() === 'ya' || ket === 'Pindah';
+    warga.push({
+      id: c[0].trim(),
+      noRumah: c[2].trim() === '-' ? '' : c[2].trim(),
+      nama: c[3].trim(),
+      keterangan: ket,
+      tglMasuk: c[5].trim() || '2024-11-01',
+      pindah: pindahBool,
+      tglPindah: (c[7] || '').trim(),
+      status: (c[8] || 'Aktif').trim(),
+      catatan: (c[9] || '').trim()
+    });
+  }
+
+  const iLines = EMBEDDED_IURAN_CSV.trim().split(/\r?\n/);
+  const iHeader = parseCsvLine(iLines[0]);
+  const iuran = {};
+  for (let i = 1; i < iLines.length; i++) {
+    const c = parseCsvLine(iLines[i]);
+    const wId = c[0].trim();
+    iuran[wId] = {};
+    MONTHS.forEach(m => {
+      const idx = iHeader.indexOf(m.key);
+      iuran[wId][m.key] = idx >= 0 ? (Number(c[idx]) || 0) : 0;
+    });
+  }
+
+  const kLines = EMBEDDED_KAS_CSV.trim().split(/\r?\n/);
+  const kasTransaksi = [];
+  for (let i = 1; i < kLines.length; i++) {
+    const c = parseCsvLine(kLines[i]);
+    const jenis = c[3].trim();
+    const masuk = Number(c[5]) || 0;
+    const keluar = Number(c[6]) || 0;
+    kasTransaksi.push({
+      id: c[0].trim(),
+      tanggal: c[2].trim(),
+      jenis,
+      keterangan: c[4].trim(),
+      nominal: jenis === 'Pemasukan' ? masuk : (jenis === 'Pengeluaran' ? keluar : 0),
+      groupMode: (c[8] || 'auto').trim() || 'auto'
+    });
+  }
+
+  return {
+    warga,
+    iuran,
+    kasTransaksi,
+    activeCutoffMonth: 'Okt26',
+    holidayMonths: ['Mar25', 'Apr25', 'Feb26', 'Mar26'],
+    ceklisJudul1: 'DAFTAR CEKLIS IURAN DANA LINGKUNGAN WARGA RT 004 / RW 005',
+    ceklisJudul2: 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK • PERIODE NOVEMBER 2024 – FEBRUARI 2027',
+    ceklisRowHeight: 24,
+    laporanRowHeight: 24,
+    laporanMeta: {
+      judul1: 'PEMBUKUAN UANG KAS RT 004 RW 005',
+      judul2: 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK',
+      showTtd: 'no',
+      ketua: 'Bpk. Asep',
+      bendahara: 'M. Amirludin Ridwan, S.Pd.',
+      tempatTgl: 'Depok, 5 Desember 2026'
+    },
+    lastSync: '2026-12-05T04:33:37.624Z'
+  };
+}
+
+let appData = loadInitialData();
+
+function loadInitialData() {
+  try {
+    const cached = localStorage.getItem(STORAGE_KEY);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (parsed && Array.isArray(parsed.warga) && parsed.warga.length) return parsed;
+    }
+  } catch (e) {}
+  return buildSnapshotData();
+}
+
+function getActiveWebAppUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const queryUrl = (params.get('api') || params.get('url') || '').trim();
+  if (queryUrl) {
+    localStorage.setItem(URL_STORAGE_KEY, queryUrl);
+    return queryUrl;
+  }
+  return (localStorage.getItem(URL_STORAGE_KEY) || DEFAULT_WEB_APP_URL || '').trim();
+}
+
+function formatRupiah(num) {
+  return 'Rp' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+}
+
+function formatKasComma(num) {
+  return Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function formatTanggalIndo(isoStr) {
+  if (!isoStr) return '';
+  const parts = isoStr.split('-');
+  if (parts.length !== 3) return isoStr;
+  const bulanNama = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  return `${parseInt(parts[2], 10)} ${bulanNama[parseInt(parts[1], 10)] || parts[1]} ${parts[0]}`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBox');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+  document.querySelectorAll('.view').forEach(sec => sec.classList.toggle('active', sec.id === `view-${tabName}`));
+  if (tabName === 'dashboard') renderDashboard();
+  if (tabName === 'warga') renderWargaTab();
+  if (tabName === 'ceklis') renderCeklisTab();
+  if (tabName === 'laporan') renderLaporanKas();
+}
+
+function getIuranAmount(wargaId, bulanKey) {
+  return Number((appData.iuran[wargaId] && appData.iuran[wargaId][bulanKey]) || 0);
+}
+
+function getMonthlyIncomeMap() {
+  const map = {};
+  MONTHS.forEach(m => { map[m.key] = 0; });
+  appData.warga.forEach(w => {
+    MONTHS.forEach(m => { map[m.key] += getIuranAmount(w.id, m.key); });
+  });
+  return map;
+}
+
+function getMonthlyKasMaps() {
+  const kasMasukMap = {}, kasKeluarMap = {};
+  MONTHS.forEach(m => { kasMasukMap[m.key] = 0; kasKeluarMap[m.key] = 0; });
+  appData.kasTransaksi.forEach(item => {
+    if (!item.tanggal || item.tanggal.length < 7) return;
+    const mObj = MONTHS.find(m => m.isoMonth === item.tanggal.slice(0, 7));
+    if (!mObj) return;
+    const nom = Number(item.nominal) || 0;
+    if (item.jenis === 'Pemasukan') kasMasukMap[mObj.key] += nom;
+    else if (item.jenis === 'Pengeluaran') kasKeluarMap[mObj.key] += nom;
+  });
+  return { kasMasukMap, kasKeluarMap };
+}
+
+function computeKasLedger() {
+  let runningSaldo = 0, totalMasuk = 0, totalKeluar = 0, rowCounter = 0, lastShownDate = null;
+  const rows = appData.kasTransaksi.map((item, idx) => {
+    const nom = Number(item.nominal) || 0;
+    const isPemasukan = item.jenis === 'Pemasukan';
+    const isPengeluaran = item.jenis === 'Pengeluaran';
+    const isJudul = item.jenis === 'Judul';
+    if (isPemasukan) { runningSaldo += nom; totalMasuk += nom; }
+    else if (isPengeluaran) { runningSaldo -= nom; totalKeluar += nom; }
+
+    let showDateAndNo = false;
+    if (item.groupMode === 'new') showDateAndNo = true;
+    else if (item.groupMode === 'sub') showDateAndNo = false;
+    else if (idx === 0 || item.tanggal !== lastShownDate) showDateAndNo = true;
+
+    if (showDateAndNo) { rowCounter++; lastShownDate = item.tanggal; }
+    return {
+      ...item,
+      displayNo: showDateAndNo ? rowCounter : '',
+      displayTanggal: showDateAndNo ? formatTanggalIndo(item.tanggal) : '',
+      pemasukan: isPemasukan ? nom : 0,
+      pengeluaran: isPengeluaran ? nom : 0,
+      saldoAfter: runningSaldo,
+      isJudul
+    };
+  });
+  return { rows, totalMasuk, totalKeluar, saldoAkhir: runningSaldo };
+}
+
+// ==================== 1. DASBOARD ====================
+function renderDashboard() {
+  const incMap = getMonthlyIncomeMap();
+  const { kasMasukMap, kasKeluarMap } = getMonthlyKasMaps();
+  const totalIuranAll = Object.values(incMap).reduce((a, b) => a + b, 0);
+  const { totalMasuk, totalKeluar, saldoAkhir } = computeKasLedger();
+  const aktifCount = appData.warga.filter(w => w.status === 'Aktif').length;
+  const cutoffKey = appData.activeCutoffMonth || 'Okt26';
+
+  document.getElementById('kpiWargaAktif').textContent = aktifCount;
+  document.getElementById('kpiWargaNote').textContent = `dari ${appData.warga.length} total warga terdaftar`;
+  document.getElementById('kpiTotalMasuk').textContent = formatRupiah(totalMasuk);
+  document.getElementById('kpiTotalKeluar').textContent = formatRupiah(totalKeluar);
+  document.getElementById('kpiSaldoAkhir').textContent = formatRupiah(saldoAkhir);
+  document.getElementById('kpiSaldoAkhir').style.color = saldoAkhir < 0 ? '#dc2626' : '#1d4ed8';
+  document.getElementById('kpiTotalIuranWarga').textContent = formatRupiah(totalIuranAll);
+  document.getElementById('kpiIuranBulanIni').textContent = `Batas Bulan Berjalan: ${cutoffKey}`;
+
+  const rangeVal = document.getElementById('chartRangeSelect')?.value || 'all';
+  const incomeSource = document.getElementById('chartIncomeSourceSelect')?.value || 'iuran';
+  const activeIncomeMap = incomeSource === 'kas' ? kasMasukMap : incMap;
+
+  let filteredMonths = MONTHS;
+  if (rangeVal === '2024') filteredMonths = MONTHS.filter(m => m.year === 2024);
+  else if (rangeVal === '2025') filteredMonths = MONTHS.filter(m => m.year === 2025);
+  else if (rangeVal === '2026') filteredMonths = MONTHS.filter(m => m.year >= 2026);
+
+  renderSvgBarChart(filteredMonths, activeIncomeMap, kasKeluarMap);
+}
+
+function renderSvgBarChart(monthsArr, incMap, expMap) {
+  const container = document.getElementById('barChartIuranContainer');
+  const incValues = monthsArr.map(m => incMap[m.key] || 0);
+  const expValues = monthsArr.map(m => expMap[m.key] || 0);
+  const maxVal = Math.max(25000, ...incValues, ...expValues);
+
+  const singleBarW = 19, innerGap = 3, groupW = singleBarW * 2 + innerGap, groupGap = 16;
+  const leftPad = 56, topPad = 26, bottomPad = 48, chartH = 230;
+  const width = Math.max(760, leftPad + monthsArr.length * (groupW + groupGap) + 20);
+  const height = topPad + chartH + bottomPad;
+
+  let gridLines = '';
+  for (let i = 0; i <= 4; i++) {
+    const ratio = i / 4;
+    const y = topPad + chartH * (1 - ratio);
+    gridLines += `<line x1="${leftPad}" y1="${y}" x2="${width - 12}" y2="${y}" stroke="#e7e5e4" stroke-dasharray="3,3" />
+      <text x="${leftPad - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#57534e">${Math.round((maxVal * ratio) / 1000)}k</text>`;
+  }
+
+  let barsSvg = '';
+  monthsArr.forEach((m, idx) => {
+    const inVal = incMap[m.key] || 0, outVal = expMap[m.key] || 0;
+    const inH = Math.round((inVal / maxVal) * chartH), outH = Math.round((outVal / maxVal) * chartH);
+    const groupX = leftPad + idx * (groupW + groupGap);
+    const inY = topPad + chartH - inH, outY = topPad + chartH - outH;
+    const centerX = groupX + groupW / 2;
+
+    barsSvg += `<g>
+      <rect x="${groupX}" y="${inY}" width="${singleBarW}" height="${inH}" rx="3" fill="#15803d"><title>${m.key}: ${formatRupiah(inVal)}</title></rect>
+      <text x="${groupX + singleBarW / 2}" y="${Math.max(12, inY - 4)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">${inVal > 0 ? Math.round(inVal / 1000) + 'k' : '0'}</text>
+      <rect x="${groupX + singleBarW + innerGap}" y="${outY}" width="${singleBarW}" height="${outH}" rx="3" fill="#dc2626"><title>${m.key}: ${formatRupiah(outVal)}</title></rect>
+      <text x="${groupX + singleBarW + innerGap + singleBarW / 2}" y="${Math.max(12, outY - 4)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">${outVal > 0 ? Math.round(outVal / 1000) + 'k' : '0'}</text>
+      <text x="${centerX}" y="${topPad + chartH + 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1c1917" transform="rotate(-25 ${centerX} ${topPad + chartH + 16})">${m.key}</text>
+    </g>`;
+  });
+
+  container.innerHTML = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block; max-width:none;">
+    ${gridLines}<line x1="${leftPad}" y1="${topPad + chartH}" x2="${width - 12}" y2="${topPad + chartH}" stroke="#78716c" stroke-width="1.5" />${barsSvg}
+  </svg>`;
+}
+
+// ==================== 2. DATA WARGA (READ-ONLY) ====================
+function renderWargaTab() {
+  const q = (document.getElementById('filterWargaSearch')?.value || '').toLowerCase().trim();
+  const stFilter = document.getElementById('filterWargaStatus')?.value || 'ALL';
+  const ketFilter = document.getElementById('filterWargaKet')?.value || 'ALL';
+
+  const tbody = document.getElementById('daftarWargaBody');
+  const rows = appData.warga.map((w, origIdx) => ({ w, origIdx })).filter(({ w }) => {
+    if (stFilter !== 'ALL' && w.status !== stFilter) return false;
+    if (ketFilter !== 'ALL' && w.keterangan !== ketFilter) return false;
+    if (q && !`${w.noRumah} ${w.nama} ${w.catatan} ${w.keterangan}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="padding:16px; color:#78716c;">Tidak ada data warga yang sesuai filter.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(({ w, origIdx }) => {
+    const ketBadge =
+      w.keterangan === 'Baru' ? `<span class="pill pill-baru">Baru</span>` :
+      w.keterangan === 'Bebas Iuran' ? `<span class="pill pill-bebas">Bebas Iuran</span>` :
+      w.keterangan === 'Pindah' ? `<span class="pill pill-pindah">Pindah</span>` :
+      `<span class="pill" style="background:#f5f5f4; color:#44403c;">Tetap</span>`;
+    const statusBadge = w.status === 'Aktif'
+      ? `<span class="pill pill-aktif">Aktif</span>`
+      : `<span class="pill pill-nonaktif">Tidak Aktif</span>`;
+
+    return `<tr>
+      <td><strong>${origIdx + 1}</strong></td>
+      <td><strong>${escapeHtml(w.noRumah || '-')}</strong></td>
+      <td class="left"><strong>${escapeHtml(w.nama)}</strong></td>
+      <td>${ketBadge}</td>
+      <td>${w.tglMasuk || '-'}</td>
+      <td>${w.pindah || w.keterangan === 'Pindah' ? '<span class="pill pill-pindah">Pindah</span>' : '<span style="color:#78716c;">Tidak</span>'}</td>
+      <td>${w.tglPindah || '-'}</td>
+      <td>${statusBadge}</td>
+      <td class="left">${escapeHtml(w.catatan || '-')}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ==================== 3. CEKLIS IURAN (READ-ONLY) ====================
+function updateCeklisRowHeight(val) {
+  const num = Math.max(14, Math.min(48, Number(val) || 24));
+  document.documentElement.style.setProperty('--ceklis-row-height', num + 'px');
+  document.getElementById('ceklisRowHeightLabel').textContent = num + 'px';
+}
+
+function getNewResidentFirstObligationIndex(w, cutoffIdx) {
+  for (let i = 0; i < MONTHS.length; i++) {
+    if (getIuranAmount(w.id, MONTHS[i].key) > 0) return i;
+  }
+  if (w.tglMasuk && w.tglMasuk.length >= 7) {
+    const tglIdx = MONTHS.findIndex(m => m.isoMonth === w.tglMasuk.slice(0, 7));
+    if (tglIdx >= 0) return tglIdx;
+  }
+  return cutoffIdx + 1;
+}
+
+function renderCeklisTab() {
+  const q = (document.getElementById('filterCeklisNama')?.value || '').toLowerCase().trim();
+  const holidaySet = new Set(Array.isArray(appData.holidayMonths) ? appData.holidayMonths : []);
+  const aktifWarga = appData.warga.filter(w => w.status === 'Aktif' && (!q || w.nama.toLowerCase().includes(q)));
+
+  const cutoffKey = appData.activeCutoffMonth || 'Okt26';
+  const foundCutoffIdx = MONTHS.findIndex(m => m.key === cutoffKey);
+  const cutoffIdx = foundCutoffIdx >= 0 ? foundCutoffIdx : (MONTHS.length - 1);
+
+  document.getElementById('ceklisCutoffBadge').textContent = cutoffKey;
+  document.getElementById('outCeklisJudul1').textContent = appData.ceklisJudul1 || 'DAFTAR CEKLIS IURAN DANA LINGKUNGAN WARGA RT 004 / RW 005';
+  document.getElementById('outCeklisJudul2').textContent = appData.ceklisJudul2 || 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK • PERIODE NOVEMBER 2024 – FEBRUARI 2027';
+
+  document.getElementById('theadCeklis').innerHTML = `<tr>
+    <th class="th-orange sticky-no col-no">No</th>
+    <th class="th-orange sticky-nama left col-nama">Nama Warga Aktif</th>
+    ${MONTHS.map((m, mIdx) => {
+      const isHol = holidaySet.has(m.key);
+      const isFuture = mIdx > cutoffIdx;
+      const thCls = isHol ? 'th-amber' : (isFuture ? 'th-slate' : 'th-green');
+      return `<th class="${thCls} col-bulan">${m.key}</th>`;
+    }).join('')}
+    <th class="th-amber col-total" style="min-width:62px;">Total ✓</th>
+  </tr>`;
+
+  const tbody = document.getElementById('tbodyCeklis');
+  if (!aktifWarga.length) {
+    tbody.innerHTML = `<tr><td colspan="${MONTHS.length + 3}" style="padding:16px; color:#78716c;">Tidak ada warga yang cocok.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = aktifWarga.map((w, idx) => {
+    const ket = (w.keterangan || 'Tetap').trim();
+    const isBebas = ket === 'Bebas Iuran';
+    const isBaru = ket === 'Baru';
+    const startIdx = isBaru ? getNewResidentFirstObligationIndex(w, cutoffIdx) : 0;
+
+    let totalPaidAmount = 0;
+    MONTHS.forEach(m => { totalPaidAmount += getIuranAmount(w.id, m.key); });
+    const totalPaidMonths = Math.floor(totalPaidAmount / TARIF_CEKLIS);
+    let remainingChecks = totalPaidMonths;
+    let remainingPartial = totalPaidAmount % TARIF_CEKLIS;
+
+    const cellsHtml = MONTHS.map((m, mIdx) => {
+      const isHoliday = holidaySet.has(m.key);
+      const isFuture = mIdx > cutoffIdx;
+
+      if (isHoliday) return `<td class="cek-cell cek-holiday" title="${m.key}: Libur penarikan iuran"></td>`;
+      if (isBebas) return isFuture ? `<td class="cek-cell cek-future"></td>` : `<td class="cek-cell cek-blue" title="Bebas Iuran"></td>`;
+      if (isBaru && mIdx < startIdx) return `<td class="cek-cell cek-green-new" title="Warga baru sebelum pembayaran pertama"></td>`;
+
+      if (remainingChecks > 0) {
+        remainingChecks--;
+        return `<td class="cek-cell cek-paid" title="${escapeHtml(w.nama)} - ${m.key}: Lunas">✓</td>`;
+      }
+      if (remainingPartial > 0) {
+        const partialVal = remainingPartial;
+        remainingPartial = 0;
+        const rbVal = partialVal / 1000;
+        const shortNominal = (Number.isInteger(rbVal) ? rbVal : rbVal.toFixed(1).replace('.', ',')) + 'rb';
+        return `<td class="cek-cell cek-red" title="Terbayar ${formatRupiah(partialVal)} dari Rp25.000">${shortNominal}</td>`;
+      }
+      if (isFuture) return `<td class="cek-cell cek-future"></td>`;
+      return `<td class="cek-cell cek-red" title="${escapeHtml(w.nama)} - ${m.key}: Belum bayar"></td>`;
+    }).join('');
+
+    const totalBadge = isBebas
+      ? `<span class="pill pill-bebas" style="font-size:10px; padding:1px 6px;">Bebas</span>`
+      : `<strong>${totalPaidMonths}</strong>`;
+
+    return `<tr>
+      <td class="sticky-no"><strong>${idx + 1}</strong></td>
+      <td class="sticky-nama left"><strong>${escapeHtml(w.nama)}</strong></td>
+      ${cellsHtml}
+      <td class="cek-total-cell" style="background:#fefce8;">${totalBadge}</td>
+    </tr>`;
+  }).join('');
+}
+
+function printCeklisLandscape() {
+  switchTab('ceklis');
+  renderCeklisTab();
+  document.getElementById('dynamicPageOrientationStyle').textContent = '@page { margin: 5mm; }';
+  document.body.classList.add('print-mode-ceklis');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove('print-mode-ceklis'), 800);
+  }, 150);
+}
+
+// ==================== 4. LAPORAN KAS LINGKUNGAN (READ-ONLY) ====================
+function updateLaporanRowHeight(val) {
+  const num = Math.max(14, Math.min(48, Number(val) || 24));
+  document.documentElement.style.setProperty('--laporan-row-height', num + 'px');
+  document.getElementById('laporanRowHeightLabel').textContent = num + 'px';
+}
+
+function renderRpCell(amount, hideZero = true) {
+  if (hideZero && (!amount || amount === 0)) return '';
+  return `<div class="rp-cell"><span class="rp-sym">Rp</span><span class="rp-num">${formatKasComma(amount)}</span></div>`;
+}
+
+function renderLaporanKas() {
+  const m = appData.laporanMeta || {};
+  document.getElementById('outLapJudul1').textContent = m.judul1 || 'PEMBUKUAN UANG KAS RT 004 RW 005';
+  document.getElementById('outLapJudul2').textContent = m.judul2 || 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK';
+  document.getElementById('outLapKetua').textContent = m.ketua || 'Bpk. Asep';
+  document.getElementById('outLapBendahara').textContent = m.bendahara || 'M. Amirludin Ridwan, S.Pd.';
+  document.getElementById('outLapTempatTgl').textContent = m.tempatTgl || 'Depok, 5 Desember 2026';
+  document.getElementById('lapTtdSection').style.display = m.showTtd === 'yes' ? 'grid' : 'none';
+
+  const { rows, totalMasuk, totalKeluar, saldoAkhir } = computeKasLedger();
+  const bodyHtml = rows.map(r => `<tr>
+    <td style="text-align:center;">${r.displayNo}</td>
+    <td style="text-align:left; white-space:nowrap;">${escapeHtml(r.displayTanggal)}</td>
+    <td style="text-align:left;">${escapeHtml(r.keterangan)}</td>
+    <td>${r.pemasukan > 0 ? renderRpCell(r.pemasukan) : ''}</td>
+    <td>${r.pengeluaran > 0 ? renderRpCell(r.pengeluaran) : ''}</td>
+    <td>${r.isJudul ? '' : renderRpCell(r.saldoAfter, false)}</td>
+  </tr>`).join('');
+
+  const footerHtml = `<tr class="kas-total-row">
+    <td colspan="3" style="text-align:center;">JUMLAH SALDO AKHIR</td>
+    <td>${renderRpCell(totalMasuk, false)}</td>
+    <td>${renderRpCell(totalKeluar, false)}</td>
+    <td>${renderRpCell(saldoAkhir, false)}</td>
+  </tr>`;
+
+  document.getElementById('lapUangKasExactBody').innerHTML = bodyHtml + footerHtml;
+}
+
+function printLaporanPortrait() {
+  switchTab('laporan');
+  renderLaporanKas();
+  document.body.classList.remove('print-mode-ceklis');
+  document.getElementById('dynamicPageOrientationStyle').textContent = '@page { margin: 7mm; }';
+  setTimeout(() => window.print(), 150);
+}
+
+// ==================== SINKRONISASI READ-ONLY DARI GOOGLE SHEETS ====================
+function setSyncIndicator(state, text) {
+  const dot = document.getElementById('syncStatusDot');
+  const txt = document.getElementById('syncStatusText');
+  dot.className = 'sync-dot' + (state ? ' ' + state : '');
+  txt.textContent = text;
+}
+async function pullFromGoogleSheets(isSilent = false) {
+  const url = getActiveWebAppUrl();
+  if (!url) {
+    if (!isSilent) {
+      showToast('URL Web App Google Sheets belum diatur. Menampilkan data terbaru yang tertanam.');
+    }
+    return;
+  }
+  if (!navigator.onLine) {
+    setSyncIndicator('offline', 'Offline (Data Tersimpan)');
+    if (!isSilent) showToast('Perangkat sedang offline.');
+    return;
+  }
+  try {
+    setSyncIndicator('syncing', 'Memperbarui data...');
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=pull');
+    const json = await res.json();
+    if (json && json.status === 'ok' && json.data) {
+      appData = {
+        ...appData,
+        ...json.data,
+        laporanMeta: { ...appData.laporanMeta, ...(json.data.laporanMeta || {}) },
+        lastSync: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
+      setSyncIndicator('', 'Live • Tersinkron Sheets');
+      if (!isSilent) showToast('✅ Data terbaru dari Google Spreadsheet berhasil dimuat!');
+    } else {
+      throw new Error((json && json.message) || 'Respon tidak valid');
+    }
+  } catch (err) {
+    setSyncIndicator('pending', 'Menggunakan Data Lokal');
+    if (!isSilent) showToast('Gagal menarik pembaruan: ' + err.message);
+  }
+}
+
+function renderAll() {
+  renderDashboard();
+  renderWargaTab();
+  renderCeklisTab();
+  renderLaporanKas();
+}
+
+renderAll();
+if (getActiveWebAppUrl()) {
+  pullFromGoogleSheets(true);
+}
+</script>
+</body>
+</html>
