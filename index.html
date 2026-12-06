@@ -182,7 +182,7 @@
   .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
   .card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   .kpi-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -399,14 +399,13 @@
   <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dasboard</button>
   <button class="nav-tab" data-tab="warga" onclick="switchTab('warga')">👥 Data Warga</button>
   <button class="nav-tab" data-tab="ceklis" onclick="switchTab('ceklis')">✅ Ceklis Iuran</button>
-  <button class="nav-tab" data-tab="laporan" onclick="switchTab('laporan')">📒 Laporan Kas Lingkungan</button>
 </nav>
 
 <main class="container">
 
   <!-- ==================== 1. DASBOARD ==================== -->
   <section id="view-dashboard" class="view active">
-    <div class="grid-5">
+    <div class="grid-4">
       <div class="kpi-card emerald">
         <div class="kpi-label">Warga Aktif Dana Lingkungan</div>
         <div class="kpi-value" id="kpiWargaAktif">0</div>
@@ -426,11 +425,6 @@
         <div class="kpi-label">Total Saldo Akhir Kas</div>
         <div class="kpi-value" id="kpiSaldoAkhir">Rp0</div>
         <div class="kpi-note">Pemasukan dikurangi pengeluaran</div>
-      </div>
-      <div class="kpi-card amber">
-        <div class="kpi-label">Total Iuran Terkumpul (Nov24–Feb27)</div>
-        <div class="kpi-value" id="kpiTotalIuranWarga">Rp0</div>
-        <div class="kpi-note" id="kpiIuranBulanIni">Cut-off aktif: Okt26</div>
       </div>
     </div>
 
@@ -557,61 +551,6 @@
   </section>
 
   <!-- ==================== 4. LAPORAN KAS LINGKUNGAN (READ-ONLY) ==================== -->
-  <section id="view-laporan" class="view">
-    <div class="card no-print">
-      <div class="card-header" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
-        <div>
-          <h2 class="card-title">Pembukuan Uang Kas RT 004 / RW 005</h2>
-          <p class="card-sub">Laporan rincian pemasukan dan pengeluaran kas lingkungan secara transparan</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <div style="display:flex; align-items:center; gap:8px; background:#fefce8; border:1px solid #fde68a; padding:6px 12px; border-radius:8px;">
-            <label for="laporanRowHeightSlider" style="font-size:12px; font-weight:700; white-space:nowrap;">Tinggi Baris:</label>
-            <input type="range" id="laporanRowHeightSlider" min="14" max="48" value="24" style="width:110px;" oninput="updateLaporanRowHeight(this.value)">
-            <span id="laporanRowHeightLabel" style="font-size:12px; font-weight:800; color:#ea580c; min-width:34px;">24px</span>
-          </div>
-          <button class="btn-primary" onclick="printLaporanPortrait()">🖨️ Cetak Pembukuan Uang Kas</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="laporan-paper" id="laporanPreviewArea">
-      <div class="kas-doc-title">
-        <h2 id="outLapJudul1">PEMBUKUAN UANG KAS RT 004 RW 005</h2>
-        <h3 id="outLapJudul2">KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK</h3>
-      </div>
-
-      <table class="uang-kas-tbl">
-        <thead>
-          <tr>
-            <th style="width:36px;">NO</th>
-            <th style="width:125px;">TANGGAL</th>
-            <th>KETERANGAN</th>
-            <th style="width:125px;">PEMASUKAN</th>
-            <th style="width:125px;">PENGELUARAN</th>
-            <th style="width:130px;">SALDO</th>
-          </tr>
-        </thead>
-        <tbody id="lapUangKasExactBody"></tbody>
-      </table>
-
-      <div class="ttd-grid" id="lapTtdSection" style="display:none;">
-        <div>
-          <div>Mengetahui,</div>
-          <div>Ketua RT 004 / RW 005</div>
-          <div class="ttd-space"></div>
-          <div class="ttd-nama" id="outLapKetua">Bpk. Asep</div>
-        </div>
-        <div></div>
-        <div>
-          <div id="outLapTempatTgl">Depok, 5 Desember 2026</div>
-          <div>Bendahara RT 004</div>
-          <div class="ttd-space"></div>
-          <div class="ttd-nama" id="outLapBendahara">M. Amirludin Ridwan, S.Pd.</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </main>
 
@@ -1063,9 +1002,7 @@ function buildSnapshotData() {
     holidayMonths: ['Mar25', 'Apr25', 'Feb26', 'Mar26'],
     ceklisJudul1: 'DAFTAR CEKLIS IURAN DANA LINGKUNGAN WARGA RT 004 / RW 005',
     ceklisJudul2: 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK • PERIODE NOVEMBER 2024 – FEBRUARI 2027',
-    ceklisRowHeight: 24,
-    laporanRowHeight: 24,
-    laporanMeta: {
+    ceklisRowHeight: 24,    laporanMeta: {
       judul1: 'PEMBUKUAN UANG KAS RT 004 RW 005',
       judul2: 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK',
       showTtd: 'no',
@@ -1133,9 +1070,7 @@ function switchTab(tabName) {
   document.querySelectorAll('.view').forEach(sec => sec.classList.toggle('active', sec.id === `view-${tabName}`));
   if (tabName === 'dashboard') renderDashboard();
   if (tabName === 'warga') renderWargaTab();
-  if (tabName === 'ceklis') renderCeklisTab();
-  if (tabName === 'laporan') renderLaporanKas();
-}
+  if (tabName === 'ceklis') renderCeklisTab();}
 
 function getIuranAmount(wargaId, bulanKey) {
   return Number((appData.iuran[wargaId] && appData.iuran[wargaId][bulanKey]) || 0);
@@ -1196,9 +1131,7 @@ function computeKasLedger() {
 // ==================== 1. DASBOARD ====================
 function renderDashboard() {
   const incMap = getMonthlyIncomeMap();
-  const { kasMasukMap, kasKeluarMap } = getMonthlyKasMaps();
-  const totalIuranAll = Object.values(incMap).reduce((a, b) => a + b, 0);
-  const { totalMasuk, totalKeluar, saldoAkhir } = computeKasLedger();
+  const { kasMasukMap, kasKeluarMap } = getMonthlyKasMaps();  const { totalMasuk, totalKeluar, saldoAkhir } = computeKasLedger();
   const aktifCount = appData.warga.filter(w => w.status === 'Aktif').length;
   const cutoffKey = appData.activeCutoffMonth || 'Okt26';
 
@@ -1208,9 +1141,6 @@ function renderDashboard() {
   document.getElementById('kpiTotalKeluar').textContent = formatRupiah(totalKeluar);
   document.getElementById('kpiSaldoAkhir').textContent = formatRupiah(saldoAkhir);
   document.getElementById('kpiSaldoAkhir').style.color = saldoAkhir < 0 ? '#dc2626' : '#1d4ed8';
-  document.getElementById('kpiTotalIuranWarga').textContent = formatRupiah(totalIuranAll);
-  document.getElementById('kpiIuranBulanIni').textContent = `Batas Bulan Berjalan: ${cutoffKey}`;
-
   const rangeVal = document.getElementById('chartRangeSelect')?.value || 'all';
   const incomeSource = document.getElementById('chartIncomeSourceSelect')?.value || 'iuran';
   const activeIncomeMap = incomeSource === 'kas' ? kasMasukMap : incMap;
@@ -1415,55 +1345,6 @@ function printCeklisLandscape() {
   }, 150);
 }
 
-// ==================== 4. LAPORAN KAS LINGKUNGAN (READ-ONLY) ====================
-function updateLaporanRowHeight(val) {
-  const num = Math.max(14, Math.min(48, Number(val) || 24));
-  document.documentElement.style.setProperty('--laporan-row-height', num + 'px');
-  document.getElementById('laporanRowHeightLabel').textContent = num + 'px';
-}
-
-function renderRpCell(amount, hideZero = true) {
-  if (hideZero && (!amount || amount === 0)) return '';
-  return `<div class="rp-cell"><span class="rp-sym">Rp</span><span class="rp-num">${formatKasComma(amount)}</span></div>`;
-}
-
-function renderLaporanKas() {
-  const m = appData.laporanMeta || {};
-  document.getElementById('outLapJudul1').textContent = m.judul1 || 'PEMBUKUAN UANG KAS RT 004 RW 005';
-  document.getElementById('outLapJudul2').textContent = m.judul2 || 'KELURAHAN CIMPAEUN KECAMATAN TAPOS KOTA DEPOK';
-  document.getElementById('outLapKetua').textContent = m.ketua || 'Bpk. Asep';
-  document.getElementById('outLapBendahara').textContent = m.bendahara || 'M. Amirludin Ridwan, S.Pd.';
-  document.getElementById('outLapTempatTgl').textContent = m.tempatTgl || 'Depok, 5 Desember 2026';
-  document.getElementById('lapTtdSection').style.display = m.showTtd === 'yes' ? 'grid' : 'none';
-
-  const { rows, totalMasuk, totalKeluar, saldoAkhir } = computeKasLedger();
-  const bodyHtml = rows.map(r => `<tr>
-    <td style="text-align:center;">${r.displayNo}</td>
-    <td style="text-align:left; white-space:nowrap;">${escapeHtml(r.displayTanggal)}</td>
-    <td style="text-align:left;">${escapeHtml(r.keterangan)}</td>
-    <td>${r.pemasukan > 0 ? renderRpCell(r.pemasukan) : ''}</td>
-    <td>${r.pengeluaran > 0 ? renderRpCell(r.pengeluaran) : ''}</td>
-    <td>${r.isJudul ? '' : renderRpCell(r.saldoAfter, false)}</td>
-  </tr>`).join('');
-
-  const footerHtml = `<tr class="kas-total-row">
-    <td colspan="3" style="text-align:center;">JUMLAH SALDO AKHIR</td>
-    <td>${renderRpCell(totalMasuk, false)}</td>
-    <td>${renderRpCell(totalKeluar, false)}</td>
-    <td>${renderRpCell(saldoAkhir, false)}</td>
-  </tr>`;
-
-  document.getElementById('lapUangKasExactBody').innerHTML = bodyHtml + footerHtml;
-}
-
-function printLaporanPortrait() {
-  switchTab('laporan');
-  renderLaporanKas();
-  document.body.classList.remove('print-mode-ceklis');
-  document.getElementById('dynamicPageOrientationStyle').textContent = '@page { margin: 7mm; }';
-  setTimeout(() => window.print(), 150);
-}
-
 // ==================== SINKRONISASI READ-ONLY DARI GOOGLE SHEETS ====================
 function setSyncIndicator(state, text) {
   const dot = document.getElementById('syncStatusDot');
@@ -1511,9 +1392,7 @@ async function pullFromGoogleSheets(isSilent = false) {
 function renderAll() {
   renderDashboard();
   renderWargaTab();
-  renderCeklisTab();
-  renderLaporanKas();
-}
+  renderCeklisTab();}
 
 renderAll();
 if (getActiveWebAppUrl()) {
@@ -1522,3 +1401,4 @@ if (getActiveWebAppUrl()) {
 </script>
 </body>
 </html>
+
